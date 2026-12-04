@@ -3,7 +3,8 @@ import json,gzip,argparse,datetime,time,re,unicodedata,collections
 from urllib.parse import urlencode
 from decimal import Decimal,InvalidOperation
 RESOURCE='fac950c0-00d5-4ec1-a4d3-9cbebf98a305'
-FIELDS=['reference_number','owner_org','owner_org_title','procurement_id','vendor_name','contract_date','original_value','amendment_value','contract_value','instrument_type','reporting_period','description_en','commodity_type','solicitation_procedure','contract_period_start','delivery_date']
+TEXT_FIELDS=['description_fr','comments_en','comments_fr','additional_comments_en','additional_comments_fr']
+FIELDS=TEXT_FIELDS+['reference_number','owner_org','owner_org_title','procurement_id','vendor_name','contract_date','original_value','amendment_value','contract_value','instrument_type','reporting_period','description_en','commodity_type','solicitation_procedure','contract_period_start','delivery_date']
 def vendor(value):return re.sub('[^a-z0-9]+',' ',''.join(c for c in unicodedata.normalize('NFKD',value.lower()) if not unicodedata.combining(c))).strip()
 def amount(value):
  if value is None or str(value).strip()=='':return None
@@ -18,6 +19,7 @@ def normalize(raw):
   name=r.get('vendor_name') or 'Not reported';contract=(r.get('procurement_id') or '').strip();valid=contract and contract.upper() not in ['N/A','NA','NONE','UNKNOWN','TBD','0','-']
   kind={'C':'Award','A':'Amendment','SOSA':'Standing offer / supply arrangement'}.get(r.get('instrument_type'),'Other / unspecified');department=(r.get('owner_org_title') or r['owner_org']).split(' | ')[0]
   row={'id':r['owner_org']+'|'+r['reference_number'],'vendor':name,'vendor_key':vendor(name),'department':department,'department_id':r['owner_org'],'contract':contract or 'Not reported','group_key':r['owner_org']+'|'+contract if valid else None,'date':r['contract_date'],'year':r['contract_date'][:4],'kind':kind,'amount':amount(r.get('original_value') if kind=='Award' else r.get('amendment_value') if kind=='Amendment' else r.get('contract_value')),'original_value':amount(r.get('original_value')),'amendment_value':amount(r.get('amendment_value')),'reported_contract_value':amount(r.get('contract_value')),'reporting_quarter':r.get('reporting_period'),'reference':r['reference_number'],'description':r.get('description_en'),'source_url':'https://search.open.canada.ca/contracts/?'+urlencode({'search_text':r['reference_number']})}
+  row.update({k:r.get(k) for k in TEXT_FIELDS})
   rows.append(row)
  groups=collections.defaultdict(list)
  for r in rows:

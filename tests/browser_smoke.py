@@ -20,6 +20,17 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   assert page.locator('#query').evaluate('e => e === document.activeElement')
   page.set_viewport_size({'width':1280,'height':900})
   page.locator('#query').fill('zzzz_no_such_record_5938');assert page.locator('#rows tr').count()==0;assert page.locator('#empty').is_visible()
+  shortcuts=page.locator('#examples button')
+  assert shortcuts.count()>=2
+  for i in range(shortcuts.count()):
+   shortcuts.nth(i).click()
+   assert page.locator('#rows tr').count()>0
+  if '2026-12-03' in page.locator('#scope').inner_text() and 'matched by department' in page.locator('#scope').inner_text():
+   page.evaluate("location.hash='q=Adobe'")
+   page.wait_for_function("document.getElementById('query').value==='Adobe'")
+   assert page.locator('#rows tr').count()==12
+   assert 'adobe' in page.locator('.match-note').first.inner_text().lower()
+  page.locator('#reset-search').click()
   page.locator('#query').fill('');page.locator('#rows tr button').first.click();assert page.locator('#detail').is_visible()
   with page.expect_download() as download:page.locator('#export').click()
   assert download.value.suggested_filename.endswith('.csv')

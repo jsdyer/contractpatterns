@@ -1,6 +1,6 @@
 export default {
   "title": "Contract Patterns",
-  "intro": "Search by vendor or department to see awards, amendment amounts and the original disclosures.",
+  "intro": "Search one year of federal disclosures by supplier, department, product or contract number. A reseller may be the named vendor.",
   "eyebrow": "FEDERAL PROCUREMENT / REPORTED CONTRACTS",
   "accent": "#72513a",
   "tint": "#f2e9df",

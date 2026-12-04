@@ -8,3 +8,12 @@
 .receipt summary{font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;padding:.4rem 0}
 .receipt .search-link{margin-top:.65rem}
 @media(max-width:700px){.hero{padding-block:1.55rem;gap:1rem}.hero h1{font-size:clamp(2.35rem,10vw,3.35rem);margin-bottom:.6rem}.hero .intro{font-size:1rem}.receipt{padding:1rem;transform:none}}
+
+.starters{background:var(--tint);padding:1.25rem;margin:1rem 0 1.5rem;border-left:4px solid var(--accent)}
+.starters h2{font-size:1.55rem;margin:0}
+#examples{display:flex;flex-wrap:wrap;gap:.6rem}
+#examples button,#reset-search{background:white;color:var(--accent);border:1px solid var(--accent);white-space:normal;overflow-wrap:anywhere;max-width:100%;text-align:left;padding:.65rem .85rem}
+#examples button:hover,#reset-search:hover{background:var(--accent);color:white}
+#example-note:empty,#wider:empty{display:none}
+#results,#table-caption{scroll-margin-top:1rem}
+.match-note{display:block;font-size:.85rem;max-width:28rem;min-width:14rem;white-space:normal;overflow-wrap:anywhere;margin:.4rem 0}

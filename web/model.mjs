@@ -17,3 +17,23 @@ export function clusters(rows,days){
  return result.sort((a,b)=>b.value-a.value||b.total-a.total);
 }
 export function analyse(rows,state,data){const groups=clusters(rows,Number(state.days)||30),awards=rows.filter(r=>r.kind==='Award'),amendments=rows.filter(r=>r.kind==='Amendment');return{metrics:[{label:'Disclosures selected',value:rows.length,note:'Not unique contracts'},{label:'Reported original award value',value:'$'+sum(awards,'amount').toLocaleString('en-CA',{maximumFractionDigits:0}),note:'Award rows only; not cumulative totals'},{label:'Amendment records',value:amendments.length,note:'Dates can retain original award date'},{label:'Repeated-award windows',value:groups.length,note:`Within ${state.days} days; investigation leads`}],panels:[{title:'Repeated awards in selected window',items:groups.map(g=>({...g,label:g.label+' · '+g.start+' to '+g.end})),note:'Amount bands apply to the selected award rows. Overlapping subset windows are suppressed; these are not findings of contract splitting.'},{title:'Disclosure rows by department',items:counts(rows,'department'),note:'Open a row to inspect the possible department/procurement chain and ambiguity flags.'}]};}
+
+export const narrativeFields=['description','description_fr','comments_en','comments_fr','additional_comments_en','additional_comments_fr'];
+const searchable=['vendor','department','department_id','contract','reference','date','kind','reporting_quarter',...narrativeFields];
+export const fold=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+export function indexRecord(row){
+ return searchable.map(k=>fold(row[k])).join(' ');
+}
+export function terms(query){return fold(query).split(' ').filter(Boolean);}
+export function evidence(row,query){
+ const words=terms(query);
+ for(const key of [...narrativeFields.slice(2),...narrativeFields.slice(0,2)]){
+  const text=row[key];
+  if(!text)continue;
+  const word=words.find(w=>fold(text).includes(w));
+  if(!word)continue;
+  const i=Math.max(0,fold(text).indexOf(word)-65);
+  return key.replaceAll('_',' ')+' · '+(i?'…':'')+text.slice(i,i+200)+(text.length>i+200?'…':'');
+ }
+ return '';
+}

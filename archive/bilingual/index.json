@@ -1,0 +1,284 @@
+{
+  "records_sha256": "e5bf0d51a64aec85e37ba9fea8adfbcbb64a8746e2bce77f875bc797e83249df",
+  "checked_at": "2026-12-04T19:20:32Z",
+  "files": [
+    "part-0.json.gz",
+    "part-1.json.gz",
+    "part-2.json.gz",
+    "part-3.json.gz",
+    "part-4.json.gz",
+    "part-5.json.gz",
+    "part-6.json.gz",
+    "part-7.json.gz",
+    "part-8.json.gz",
+    "part-9.json.gz",
+    "part-10.json.gz",
+    "part-11.json.gz"
+  ],
+  "source_pages": [
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=0",
+      "sha256": "28c434cf154eb0804eadb65b60a42eb2b712383898705fa29515c1e3ab1cd4b5"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=1000",
+      "sha256": "5c70e14cd3cb966b94097ca0f2938619c88c3406c1cc7d86f98a0fa5a60471fe"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=2000",
+      "sha256": "bec4d3ee2edf493ecb8931d0ab3e12135a3bd084fdf9900b0f4c04b9914a11e0"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=3000",
+      "sha256": "82a21103f7cd966fe5b1af5538e9ac4b42e33756e0037f32dbf6d2904b09c8e9"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=4000",
+      "sha256": "9fd2aa19e7942c382d21ee64fcc32d5fe60685e3fd18f19a46446c4f6b6872d8"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=5000",
+      "sha256": "19e8d74c2c8aeb249968c6c5fb99516d0b9c27b3faff10a9176589ad5230028b"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=6000",
+      "sha256": "3c5f149146a946b3577948bdb842850c7b2573d0638971760676b55bb871ad09"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=7000",
+      "sha256": "f243530e69161f553c5ef6c1cab80de6bd00e1bb33a471d7e4543d41a9510a9a"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=8000",
+      "sha256": "1d1e8362cef0a0e1d750501d7789bfbda4539b20bcda12b63e1544c7910fb058"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=9000",
+      "sha256": "ab1a8054074683cb3d7e3a4a7e5940d5994b990e77d50d71d060a996d4cb7a49"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=10000",
+      "sha256": "9213662824761b4eef6b976a4bcb3b2ede230d92727bbe7168a46e3e8c516f9f"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=11000",
+      "sha256": "0bdb01247028514fa1fe742734161a040490c344cc64108b88af6a96c3422789"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=12000",
+      "sha256": "c0d440f2a59344bade322311389a6c1ec7f0e55ca4926e7ea6e2d66dcee98ee6"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=13000",
+      "sha256": "6064b8b7ed3be43fc3204c2ba09f94a1619ee4bdfe7912ca6e976f48b2d2adc5"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=14000",
+      "sha256": "11e6c6fd2003800413d554f01271176bd180f893e253d69b52d7ade746277a51"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=15000",
+      "sha256": "8d779a53f8bc6b3a4c8c6c418dd061fd09e0dcc8457ff5cdc5afca5b09974996"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=16000",
+      "sha256": "6ae37720cb9a5c24ea0fb5637f10722b7bb90393af2e028d1d7e41c133d6d0da"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=17000",
+      "sha256": "8e077ebdd9cafa8fc429cd8301d3dcaa5353a33f2e5362ee803ecc11d08aa556"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=18000",
+      "sha256": "a4671972f5dcdfabaaa47987443cb12050f3177d03ff302e16029f09c07fb0cf"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=19000",
+      "sha256": "cb8b4bdc3a9cc9371f22d5f4a2e60433384f1ef9308353f8316495e0f94e3867"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=20000",
+      "sha256": "8e3b8aad3ee02eae3bdfed4b2f08b4c4c744e9d589e309ce8e02f9972da47bd7"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=21000",
+      "sha256": "bd5c9332c3c5f7ea0e33f06d983fcd85ac2c733185ab6899163feceafc3cc9d6"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=22000",
+      "sha256": "25730bea60f9b99b68b6f4b649a6e4ab1d0905f7b53233feb1ab0bd9e1cba1ad"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=23000",
+      "sha256": "b9235b18f687e75171fb5c0f96efef0b006e804949d90ce95cf0ed84158637f9"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=24000",
+      "sha256": "ebf6c4149a5f6656a402ab32bf5321b84d9e7fd6f3463ad9344f63fd018a22af"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=25000",
+      "sha256": "5fa94ef8843e8c7f72c882cf4a9a97b5320ccb08291e8e175f6ee53e868621cb"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=26000",
+      "sha256": "fd95aba703bea9394d8031378c9f64bd760caf8e37cbc64d30d81b0112fc942e"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=27000",
+      "sha256": "0fb62bbbf26ae0b148d628a5d93e331385da323dbf0fca5b85a6015edb356d29"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=28000",
+      "sha256": "88ab057e5b57abcec1386526f78f2e844b9dc843a7e7ed8e793b2fb19e50cb0e"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=29000",
+      "sha256": "f72fe5e6c0114a878690b3f9995ef7c7b24ca2f5e4918410f75a8bd5c980155f"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=30000",
+      "sha256": "6b454a8e2cd5055697ba7a583d0846a24e8ca3fd841d5b947baebf769c9b8eb6"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=31000",
+      "sha256": "41560c57c0113d0a3672f1e4989b0c825e92fd4269105aeefb0f90139b7fe9e4"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=32000",
+      "sha256": "c8c548137c594e777b365b8d37feeb702938833ee6bd221d648b0e628630e395"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=33000",
+      "sha256": "7c826508f22b96d31ed4caa5d295c9abce66bbe8fbbb96c8b018331afd046c8a"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=34000",
+      "sha256": "82f209cd53315bbb8744d4e0bad1e422ac70ec5ae2f9eb109fd297a5c5c2f215"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=35000",
+      "sha256": "a3caad6afd94ba4f59b2c5249c58e4e198958b2015ce28fea111cfe8802a2505"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=36000",
+      "sha256": "260307737f2a243be7c884fe44c31e5a291593d36abb45c95e43a291bac10401"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=37000",
+      "sha256": "d3a815e2fa61ec520850580ad36637413dd0479dba74849b7199814501b62eb3"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=38000",
+      "sha256": "7bc416ef1ec97be6de8d1adf9147f077581b1e056dba3a1bcae02c50df6cd596"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=39000",
+      "sha256": "e4b1f57fa650f598630ffb29b7484cfbc214c1fcb2f4af901108418aa974e792"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=40000",
+      "sha256": "bec82e10a17e8d034a9267e19a540f69248a2047ffe91df24327e95a09738189"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=41000",
+      "sha256": "347266a13c0ee3220bffd9e25a2edd51a526faf4add3d3272db0785cc8f48d73"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=42000",
+      "sha256": "2b967e9c65c4296862dd7c5a6e3114ba1886e73dac1cc1ff0329302d92b17f19"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=43000",
+      "sha256": "917984950122bfdddbc34cac58b09017995c92a774125940dcf54afdd9e7aa9a"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=44000",
+      "sha256": "05f143e3e014aee466d193aaf79c1bc900eb38e26e277a2aadb04bdb060776f3"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=45000",
+      "sha256": "ae02c8c68542822a552310b8cc5b208f3952e8f504f0d365b034c37e6a9eed13"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=46000",
+      "sha256": "8194036a74434c73b2e0c77df65eb9fcab163205bf4cabf026f92c7576aade47"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=47000",
+      "sha256": "7149d511583fb5fdb590e6a4258a2057cd0f4587fbd69ee5f3ada09d92af40eb"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=48000",
+      "sha256": "97eacfd0e79978ae5d762b10415e6faf9276e6e4fb178246e98b0c880e17d343"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=49000",
+      "sha256": "dd7354b1644632664ee7a28ccbbf1fcd079bddadcf104fad6ccfe6c24bdd004d"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=50000",
+      "sha256": "499c5833633481724c996dd92edeeae6b7eba5ff89043b5249d3ed39193064ae"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=51000",
+      "sha256": "4a499174e8ebd8df345ada178f007b3da8fd8e89d04856dd9bf6290195a46473"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=52000",
+      "sha256": "e04219df24ab845af57cf1e9b0b84694f6b2bf5516cd4098ac81d994d6c91d25"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=53000",
+      "sha256": "4974cab38e006abf2f8bd123b7c971decda02e3c076f700aba0a5686cc96c771"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=54000",
+      "sha256": "26929dadcf18761875702e21e2cd45f79d7299b1010c4b4457f87e4e8bc0d2f1"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=55000",
+      "sha256": "12941680afc041e2030d3c15ce50acfc6b5fa48e0e32df62156ab913c4102ad9"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=56000",
+      "sha256": "1eefded656ae35b872922ae3865bcb8cccc4053743980336bc6abb895d0b5580"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=57000",
+      "sha256": "3c3cf2baef19b8800630b08d442403d3baa5c7f34417a1b11f2deb5c59c78390"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=58000",
+      "sha256": "0577af4ad4b84f6d29ee4da8fd36c68ea02a6f66af6d53d7e74796f8b7af9871"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=59000",
+      "sha256": "489e3726d1c286ea19568396705f0a0bebc1b1b4f50c9239af03d3aa530e83ef"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=60000",
+      "sha256": "bfde8143245940ac06356faafe41a2d1bf1991955ed65023199f66c7563b1c90"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=61000",
+      "sha256": "0698efd23d5ded21d11836500c61b354d31473ec4b12d48be74b3f51ed3be43d"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=62000",
+      "sha256": "d9e7905b0180b793094a176162dab4d149f94852e859d356041f4782aac05320"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=63000",
+      "sha256": "8446cf96a1f08740b046581a234485c85c8252d1779d9cff28746d70679dc20d"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=64000",
+      "sha256": "46bbb49e66234b20d32b78caa5f1d1884dcbaab428f725d26eee0994dc4960fc"
+    },
+    {
+      "url": "https://open.canada.ca/data/en/api/3/action/datastore_search?resource_id=fac950c0-00d5-4ec1-a4d3-9cbebf98a305&limit=1000&sort=contract_date+desc%2C+_id+asc&fields=owner_org%2Creference_number%2Ccontract_date%2Cdescription_fr%2Ccomments_en%2Ccomments_fr%2Cadditional_comments_en%2Cadditional_comments_fr&offset=65000",
+      "sha256": "3ef1870504850e479802c2b63257fa870438ca3f3d197e580b73576eb128830c"
+    }
+  ]
+}

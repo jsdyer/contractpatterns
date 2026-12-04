@@ -5,11 +5,17 @@ Follow awards, amendments and repeated vendor relationships. Find patterns worth
 Open https://coolcode.ca/contractpatterns/
 
 <!-- coolcode:guide -->
-Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting.
+Try Adobe or Microsoft to find product mentions in English and French disclosure comments, including purchases through resellers. Older captures can lack comments. Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting.
 Grant Trail links procurement searches to the corresponding search for federal funding agreements.
 <!-- /coolcode:guide -->
 
 The opening example comes from a named positive amendment in the saved edition. It shows the reporting quarter and incremental amendment, with the cumulative contract value and a direct federal disclosure link under “Inspect this amendment”.
+
+## Product search
+
+Shortcuts count matches in the selected capture and clear conflicting filters. The search folds accents, punctuation and case. Each word must appear somewhere in the indexed supplier, department, procurement ID, reference, date, quarter, record type, description or comments. A matching product name does not identify the payee. The first column shows matching wording and opens the record. CSV exports include the descriptions, comments, reference and source. The link to the wider federal register sends the typed query only when followed.
+
+The 3 December 2026 capture predates comment collection. The separate archive/bilingual supplement adds French descriptions and both comment fields in English and French as checked on 4 December. It applies only to that exact records digest. The build leaves original archives unchanged. The browser joins the supplement by disclosure ID after the backfill script verifies contract dates. Its manifest lists URLs and response hashes. To reproduce with the original CKAN page responses named p0, p1 and so on, check out that edition and run `python3 scripts/supplement.py CACHE_DIRECTORY`. Missing files are downloaded from the changing source. Keep the historical supplement intact on later updates. New weekly captures include these fields directly. The first expanded capture may flag format changes as changed records. Run the tests and build below, then push to main for Pages publication.
 
 ## Sources and interpretation
 
@@ -39,7 +45,7 @@ python3 scripts/build.py
 
 ## Privacy
 
-Search and filters are local to the browser; no upstream request is made by filtering. Public data collection runs in GitHub Actions. The shared CoolCode counter records aggregate page opens, without searches or filter values. The explorer and collector do not require a separate Worker. Shared visitor counts and private issue reports follow the [central tool lifecycle procedure](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md). Registration is generated from catalogue IDs: regenerate and deploy affected Worker changes, then verify the live registry. Do not maintain a manual tool list here.
+Search and filters are local to the browser; no upstream request is made by filtering. Following the wider register link shares the search terms with Open Government. Public data collection runs in GitHub Actions. The shared CoolCode counter records aggregate page opens, without searches or filter values. The explorer and collector do not require a separate Worker. Shared visitor counts and private issue reports follow the [central tool lifecycle procedure](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md). Registration is generated from catalogue IDs: regenerate and deploy affected Worker changes, then verify the live registry. Do not maintain a manual tool list here.
 
 ## Software and attribution
 
