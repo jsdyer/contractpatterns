@@ -10,6 +10,11 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
  with sync_playwright() as p:
   browser=p.chromium.launch();page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_address[1]}/');page.locator('#rows tr').first.wait_for(timeout=60000)
+  page.select_option('#growth','100')
+  page.locator('#growth-rows button').first.click()
+  assert page.locator('#detail a').first.is_visible()
+  page.select_option('#growth','0')
+  page.evaluate('scrollTo(0,0)')
   page.set_viewport_size({'width':390,'height':844})
   example=page.locator('.receipt summary')
   assert example.bounding_box()['y'] + example.bounding_box()['height'] < 844

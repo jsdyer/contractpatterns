@@ -12,3 +12,9 @@ test('find products under resellers in both languages and show the matching fiel
  assert.match(evidence(row,'Adobe'),/additional comments fr.*Adobe/);
  assert.equal(evidence({vendor:'Other'},'Adobe'),'');
 });
+
+import {amendmentChanges} from '../web/model.mjs';
+test('rank individual disclosures without summing repeated procurement IDs',()=>{
+ const a={kind:'Amendment',original_value:100,reported_contract_value:200,amendment_value:4};
+ assert.deepEqual(amendmentChanges([a,{...a,original_value:0},{...a,reported_contract_value:null},{...a,kind:'Award'},{...a,reported_contract_value:199}],100),[{r:a,change:100,percent:100}]);
+});

@@ -1,6 +1,6 @@
 import config from './config.mjs';
 import {filterRows,counts,csv,textValue,format} from './shared.mjs';
-import {analyse,present,indexRecord,terms,evidence,narrativeFields} from './model.mjs';
+import {amendmentChanges,analyse,present,indexRecord,terms,evidence,narrativeFields} from './model.mjs';
 const $=id=>document.getElementById(id),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const link=(label,url)=>{const a=el('a',label);if(/^https:\/\//.test(url)||/^\.\//.test(url))a.href=url;return a;};
 let current,data,history=[],visible=[],page=0,loadVersion=0;const size=40;const state={q:'',facets:{},min:'',max:'',days:'30'};
@@ -37,6 +37,21 @@ function example(label,selection){
  b.onclick=()=>choose(selection);
  $('examples').append(b);
 }
+function growth(records){
+ const rows=amendmentChanges(records,Number($('growth').value));
+ const total=records.filter(r=>r.kind==='Amendment').length;
+ const cash=v=>v.toLocaleString('en-CA',{style:'currency',currency:'CAD'});
+ $('growth-count').textContent=rows.length.toLocaleString()+' matching increases among '+total.toLocaleString()+' amendment disclosures. Showing up to ten by dollar increase. A positive original amount and a reported total are required.';
+ $('growth-rows').replaceChildren(...rows.slice(0,10).map(({r,percent,change})=>{
+   const b=el('button',r.vendor+' · '+r.department);
+   b.type='button';
+   b.append(el('span',cash(r.original_value)+' → '+cash(r.reported_contract_value)),
+     el('strong','+'+cash(change)+' · +'+percent.toLocaleString('en-CA',{maximumFractionDigits:1})+'%'),
+     el('small',(r.reference||r.contract||'Disclosure')+' · Inspect record and source'));
+   b.onclick=()=>{detail(r);$('detail').tabIndex=-1;$('detail').focus();};
+   return b;
+ }));
+}
 function render(){
  $('detail').hidden=true;
  $('detail').replaceChildren();
@@ -44,6 +59,8 @@ function render(){
  const words=terms(state.q);
  const matches=words.length?data.records.filter(r=>words.every(w=>r._search.includes(w))):data.records;
  const filtered=filterRows(matches,{...state,q:''});
+ growth(filtered);
+ $('growth').onchange=()=>growth(filtered);
  $('wider').replaceChildren();
  if(state.q.trim()){
   if(!filtered.length) $('wider').append(matches.length?'Other filters exclude these matches. ':'No matching text in this capture. Older awards, unnamed products and other spellings can be missed. ');

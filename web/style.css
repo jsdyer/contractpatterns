@@ -17,3 +17,8 @@
 #example-note:empty,#wider:empty{display:none}
 #results,#table-caption{scroll-margin-top:1rem}
 .match-note{display:block;font-size:.85rem;max-width:28rem;min-width:14rem;white-space:normal;overflow-wrap:anywhere;margin:.4rem 0}
+
+#increases{margin:1rem 0;padding:1rem;border:1px solid currentColor;border-radius:.5rem}
+#growth-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.6rem}
+#growth-rows button{white-space:normal;text-align:left;overflow-wrap:anywhere;height:auto;padding:.8rem}
+#growth-rows button>*{display:block;margin-top:.25rem;color:inherit}

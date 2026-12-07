@@ -37,3 +37,14 @@ export function evidence(row,query){
  }
  return '';
 }
+
+export function amendmentChanges(records,minPercent=0) {
+  const rows=[];
+  for(const r of records){
+    if(r.kind!=='Amendment'||!Number.isFinite(r.original_value)||r.original_value<=0||!Number.isFinite(r.reported_contract_value))continue;
+    const change=r.reported_contract_value-r.original_value;
+    const percent=100*change/r.original_value;
+    if(change>0 && percent>=minPercent)rows.push({r,change,percent});
+  }
+  return rows.sort((a,b)=>b.change-a.change);
+}
