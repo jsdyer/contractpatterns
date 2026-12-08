@@ -7,6 +7,7 @@ Open https://coolcode.ca/contractpatterns/
 <!-- coolcode:guide -->
 Try Adobe or Microsoft to find product mentions in English and French disclosure comments, including purchases through resellers. Older captures can lack comments. Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting.
 Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled.
+Compare the same disclosure between saved dates or follow a possible award and its separately reported amendments. The revision view compares fields recorded in both copies.
 <!-- /coolcode:guide -->
 
 The opening example comes from a named positive amendment in the saved edition. It shows the reporting quarter and incremental amendment, with the cumulative contract value and a direct federal disclosure link under “Inspect this amendment”.
@@ -62,3 +63,9 @@ The separate schedule guard remains a mitigation, not a scheduling guarantee. Th
 ## Published freshness
 
 `data/status.json` exposes the existing `checked_at` and `captured_at` from the published dataset without downloading its full records. The watchdog uses `checked_at`: an unchanged successful source check advances it, while an offline build does not.
+
+## Disclosure revisions and contract histories
+
+[Revisions](https://coolcode.ca/contractpatterns/#revisions) are rebuilt offline from each neighbouring pair of verified archive files. The key is department plus disclosure reference. Fields introduced by the collector, derived group counts, additions and departures from the rolling window do not establish an edit. The linked download preserves both copies. A changed value can have several explanations. Find the National Research Council example by selecting amount changes.
+
+[Contract histories](https://coolcode.ca/contractpatterns/#contract-path) use the selected capture. They require one award, at least one amendment, a usable shared department and procurement ID and a single normalized vendor name. Check source references for reused identifiers and missing filings. Run the existing tests and build before pushing. Future captures feed both views automatically.

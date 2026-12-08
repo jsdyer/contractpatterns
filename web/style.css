@@ -22,3 +22,10 @@
 #growth-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.6rem}
 #growth-rows button{white-space:normal;text-align:left;overflow-wrap:anywhere;height:auto;padding:.8rem}
 #growth-rows button>*{display:block;margin-top:.25rem;color:inherit}
+#revisions,#contract-path{margin:2rem 0;padding:1.2rem;background:#fff;color:#182c38;border:1px solid #9bb1b7;border-radius:.5rem;overflow-wrap:anywhere}
+:is(#revisions,#contract-path) :is(input,select){max-width:100%}
+:is(#revision-pick,#chain-pick){display:block;width:100%}
+#money-only{width:auto}
+.paired{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin:1rem 0}
+.paired>div{padding:1rem;background:#f2eee6}.paired>div+div{background:#e2f2ea}.paired h4{text-transform:capitalize;margin:.8rem 0 .25rem}
+.filing{margin:1rem 0}.filing strong{display:block}.filing div{height:.65rem;background:#187563;border-radius:2px}

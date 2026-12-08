@@ -7,9 +7,12 @@ def assemble(root,stage):
     current=validate(json.loads((root/'data/current.json').read_text()))
     history=json.loads((root/'data/history.json').read_text())
     if not history:raise ValueError('Missing archive provenance')
+    from revisions import revisions
+    differences = revisions(root,history)
     page = stage / 'index.html'
     page.write_text(page.read_text().replace('<!-- current-example -->', example_card(current, history)), encoding='utf-8')
     shutil.copytree(root/'data',stage/'data')
+    (stage/'data/revisions.json').write_text(json.dumps(differences,ensure_ascii=False)+'\n')
     # Reuse the source check time; rebuilding must never make a capture newer.
     (stage/'data/status.json').write_text(json.dumps({'checked_at': current.get('checked_at'), 'captured_at': current['captured_at']})+'\n')
     shutil.copytree(root/'archive',stage/'archive')

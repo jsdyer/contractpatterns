@@ -1,3 +1,4 @@
+import {showGroups,initRevisions} from './editions.mjs';
 import config from './config.mjs';
 import {filterRows,counts,csv,textValue,format} from './shared.mjs';
 import {amendmentChanges,analyse,present,indexRecord,terms,evidence,narrativeFields} from './model.mjs';
@@ -101,6 +102,7 @@ async function reloadSelection(){const version=++loadVersion;
  for(const id of ['rows','analysis','metrics','results','wider','detail']) $(id).replaceChildren();
  $('export').disabled=true;$('status').textContent='Loading selected saved dataset…';try{const raw=$('snapshot').value==='current'?current:await loadJSON('./'+$('snapshot').value);const expanded=await expand(raw);if(version!==loadVersion)return;data=expanded;makeControls();metadata();render();}catch(e){if(version===loadVersion)$('status').textContent='That saved selection could not be loaded. Try a different snapshot or province.';console.error(e);}}
 function metadata(){
+ showGroups(data);
  examples();
  $('status').textContent=`Sources checked ${data.checked_at?.replace('T',' ').slice(0,16)||data.captured_at?.slice(0,10)} UTC · snapshot ${data.captured_at?.slice(0,10)}`;$('coverage').textContent=data.coverage;$('notices').replaceChildren(...(data.warnings||[]).map(w=>el('p',w)));$('sources').replaceChildren(...data.sources.map(s=>{const li=el('li');li.append(link(s.label||new URL(s.url).hostname,s.url));if(s.updated)li.append(el('small',' · source dated '+s.updated));return li;}));$('changes').replaceChildren();const c=data.changes;if(c){$('changes').append(el('h3',c.initial?'Baseline established':`${c.added} added · ${c.changed} changed · ${c.removed} absent from this capture`));if(!c.initial&&c.examples.length){const list=el('ul',undefined,'changes-list');for(const e of c.examples){const r=e.after||e.before;list.append(el('li',`${e.kind}: ${r.name||r.title||r.domain||r.institution||r.id}`));}$('changes').append(list);}}
 }
@@ -132,3 +134,5 @@ function examples(){
  if(!shown && n) example(data.records[0].vendor,{q:data.records[0].vendor});
  $('example-note').textContent='Counts include product mentions under other suppliers. For example, Adobe licences may appear under a reseller. Each shortcut clears other filters. Open a vendor row for the wording and source.';
 }
+
+initRevisions(loadJSON);

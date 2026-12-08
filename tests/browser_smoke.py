@@ -8,8 +8,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
  threading.Thread(target=server.serve_forever,daemon=True).start()
  with sync_playwright() as p:
-  browser=p.chromium.launch();page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+  import os;browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"));page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_address[1]}/');page.locator('#rows tr').first.wait_for(timeout=60000)
+  page.locator("#revision-pick option").first.wait_for(state="attached")
+  page.check("#money-only");assert page.locator("#revision-view .paired > div").count()==2
+  page.locator("#chain-view .filing").first.wait_for();assert page.locator("#chain-view .filing").count()>1
+  page.uncheck("#money-only")
   page.select_option('#growth','100')
   page.locator('#growth-rows button').first.click()
   assert page.locator('#detail a').first.is_visible()
