@@ -1,0 +1,23 @@
+main{max-width:1240px}h1{font-size:clamp(2.6rem,5.3vw,4.5rem)}h2{font-size:1.85rem;margin-bottom:.5rem}
+.switch,.actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.switch button[aria-pressed=false],.actions button,#more{color:var(--accent);background:#fff;border-color:var(--line)}
+button:hover:enabled{color:#fff}
+#edition,#basis,#instructions,#method{color:var(--muted);font-size:.94rem}
+#filters{display:grid;grid-template-columns:1.4fr 1.25fr 1fr 1fr;gap:.85rem;margin:1rem 0}
+#filters label{font-weight:650;min-width:0}
+#filters :is(select,input){display:block;font-weight:400;width:100%;padding:.7rem;min-height:3.2rem;max-width:100%}
+.actions button,#more{padding:.48rem .72rem}.actions{font-size:.9rem;gap:1rem}
+.split{display:grid;grid-template-columns:1fr 1.15fr;align-items:start;gap:1.15rem;margin:1.2rem 0 2.5rem}
+.split section{background:white;border:1px solid var(--line);border-radius:.6rem;min-width:0;padding:1.2rem;overflow-wrap:anywhere;scroll-margin-top:1rem}
+#story{border-top:4px solid var(--accent)}
+#leaders button,#links button{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);padding:.7rem;border:1px solid transparent;border-bottom-color:var(--line);font-size:.91rem;line-height:1.36;overflow-wrap:anywhere}
+#leaders button[aria-pressed=true],#links button[aria-pressed=true],.split button:hover:enabled{background:var(--tint);color:var(--ink);border-color:var(--accent)}
+.split button span{display:block;color:var(--muted);margin-top:.28rem;font-variant-numeric:tabular-nums}
+.split button i{height:.35rem;display:block;background:var(--accent);margin-top:.52rem;border-radius:.15rem}
+#links button i{background:#ae6018}
+#proof article{padding:.8rem 0;border-top:1px solid var(--line);font-size:.94rem}
+#proof strong,#proof small{display:block}
+#leaders,#proof{margin:0 0 1rem}
+#method{max-width:78ch}
+@media(max-width:850px){#filters{grid-template-columns:1fr 1fr}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:490px){#filters{grid-template-columns:minmax(0,1fr)}.actions{gap:.6rem}.split section{padding:.85rem}.switch button{width:100%}}

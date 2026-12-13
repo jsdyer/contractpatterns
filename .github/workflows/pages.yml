@@ -47,6 +47,10 @@ jobs:
       - name: Collect public source evidence
         if: steps.mode.outputs.collect == 'true'
         run: python3 scripts/collect.py
+      - name: Refresh US subcontracts to Canadian recipients
+        if: steps.mode.outputs.collect == 'true'
+        continue-on-error: true
+        run: python3 scripts/recipients.py
       - name: Test analytical models and source parsers
         run: |
           node --test tests/*.test.mjs

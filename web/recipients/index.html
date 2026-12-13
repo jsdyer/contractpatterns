@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who receives federal contracts? · Contract Patterns · CoolCode</title>
+<meta name="description" content="Follow Canadian awards from department to vendor, or trace a U.S. subcontract to a recipient in Canada.">
+<link rel="canonical" href="https://coolcode.ca/contractpatterns/recipients/">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="connections.css">
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script><script type="module" src="explore.mjs"></script>
+</head><body data-tool-id="contractpatterns">
+<a class="skip" href="#filters">Skip to filters</a><header><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><nav><a href="#method">Sources &amp; method</a><a href="https://github.com/jsdyer/contractpatterns">Source code</a></nav></header>
+<main>
+<nav class="tool-views" aria-label="Tool views"><a href="../">Awards &amp; amendments</a><a href="./" aria-current="page">Who gets the contracts?</a></nav>
+<p class="eyebrow">CONTRACT PATTERNS</p>
+<h1>Who gets the contracts?</h1>
+<p class="intro">Which suppliers work with several departments? Which ones return to the same buyer? Follow the money back to a disclosure.</p>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+<div class="switch"><button id="ca" aria-pressed="true">Canadian awards · CAD</button><button id="us" aria-pressed="false">U.S. subcontracts to Canada · USD</button></div>
+<p id="edition" role="status">Loading saved disclosures…</p>
+<div id="app" hidden>
+<div id="filters">
+<label>Supplier, buyer or ID<input type="search" id="q" maxlength="140" autocomplete="off"></label>
+<label>Federal buyer<select id="buyer"></select></label>
+<label>Period<select id="period"></select></label>
+<label>Rank recipients by<select id="rank"><option value="buyers">Different buyers</option><option value="n">Record count</option><option value="value">Reported value</option></select></label>
+</div>
+<div class="actions"><button id="reset">Reset</button><a id="share">Link to this view</a><button id="download">Download matches CSV</button></div>
+<p id="summary" class="status" role="status"></p>
+<div class="split">
+<section><h2>Recipients</h2><p id="basis"></p>
+<div id="leaders"></div>
+<div class="actions"><button id="prev">Previous</button><small id="page"></small><button id="next">Next</button></div>
+</section>
+<section id="story" tabindex="-1"><h2 id="name"></h2><p id="facts"></p>
+<h3 id="partners"></h3><div id="links"></div>
+<h3>Check the records</h3><p id="instructions"></p><div id="proof"></div>
+<button id="more">Show more records</button></section>
+</div></div>
+<section id="method"><h2>What do these links mean?</h2>
+<p><strong>Canada.</strong> We count positive original values on named award disclosures in the current rolling year. A disclosure can be revised. Multiple references can concern the same contract. Amendments, standing offers and missing or non-positive amounts stay out of the sums. Similar vendor names can merge when accents, case and punctuation are removed. Different spellings can split one supplier. A department is counted by its organization code. Canada’s records here identify the direct supplier only.</p>
+<p><strong>United States.</strong> We request the 100 largest reported federal contract subawards in each of the last five completed U.S. fiscal years (October through September) where the subrecipient location is Canada. We show positive amounts only. A Canadian address does not establish where work took place. We group by recipient identifier (UEI) when available and otherwise by reported name. Buyers are the federal agencies behind the prime contracts. The listed primes reported the subcontracts. Smaller awards can be missing and reporting coverage varies. Avoid comparing annual totals or treating the sample as a market share.</p>
+<p>Amounts are reported values in separate currencies. They do not show invoices paid. A connection alone says nothing about favouritism. Filters apply before ranking. Bars scale to the largest matching recipient or relationship. Searches run in your browser. Shared addresses include search terms, and CSV files include all matching records.</p>
+<p><a href="https://open.canada.ca/data/en/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b">Government of Canada, Contracts over $10,000</a> · <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a> · <a href="https://www.usaspending.gov/search">USAspending.gov</a> · <a href="../data/subcontracts.json">U.S. sample JSON</a> · <a href="../data/recipients.json">Canadian rows JSON</a></p>
+</section></main>
+<footer><span>An independent CoolCode project.</span><a href="https://coolcode.ca/report/?tool=contractpatterns" referrerpolicy="no-referrer">Report an issue</a><a href="https://github.com/jsdyer/contractpatterns">Repository &amp; setup</a></footer>
+</body></html>

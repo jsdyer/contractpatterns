@@ -12,6 +12,8 @@ def assemble(root,stage):
     page = stage / 'index.html'
     page.write_text(page.read_text().replace('<!-- current-example -->', example_card(current, history)), encoding='utf-8')
     shutil.copytree(root/'data',stage/'data')
+    from recipients import canada
+    (stage/'data/recipients.json').write_text(json.dumps(canada(current),ensure_ascii=False,separators=(',',':'))+'\n')
     (stage/'data/revisions.json').write_text(json.dumps(differences,ensure_ascii=False)+'\n')
     # Reuse the source check time; rebuilding must never make a capture newer.
     (stage/'data/status.json').write_text(json.dumps({'checked_at': current.get('checked_at'), 'captured_at': current['captured_at']})+'\n')

@@ -1,7 +1,7 @@
 {
   "id": "contractpatterns",
   "title": "Contract Patterns",
-  "description": "Trace federal contract growth from award to amendments. Compare increases, reductions and repeated awards to a vendor.",
+  "description": "Trace Canadian contract growth and rank suppliers by buyer. Follow U.S. prime contracts to reported Canadian subcontractors.",
   "category": "disclosures",
   "tags": [
     "contractpatterns",
@@ -10,7 +10,10 @@
     "history",
     "procurement",
     "contract growth",
-    "amendments"
+    "amendments",
+    "subcontracts",
+    "recipients",
+    "USAspending"
   ],
   "icon": "history",
   "url": "/contractpatterns/",
@@ -19,7 +22,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Federal contract disclosures for a rolling year, with reported amendments and award clusters.",
+    "detail": "Rolling Canadian federal disclosures and a separate sample of U.S. subcontracts to Canadian recipients.",
     "cadence": "Weekly"
   }
 }

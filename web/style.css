@@ -57,3 +57,6 @@
 .path-bar .increase{background:#147462}
 .path-bar .decrease{background:#a2383a}
 @media(max-width:760px){.path-controls,#chain-view .filing{grid-template-columns:minmax(0,1fr)}#contract-path{padding:.8rem}.path-period{padding-left:.8rem}.path-period h4::before{left:-1.25rem}}
+main .tool-views{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:.75rem 0 1.15rem;line-height:1.4}
+.tool-views a{padding:.3rem 0;border-bottom:2px solid var(--line);font-weight:650}
+.tool-views a[aria-current],.tool-views a:hover{border-color:var(--accent);color:var(--accent)}
