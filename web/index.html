@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="application-name" content="{{TITLE}}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Canadian Federal Contract Awards and Amendments · CoolCode</title><link rel="stylesheet" href="./style.css"><link rel="alternate" type="application/rss+xml" href="./feed.xml" title="Snapshot diary"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}<link rel="canonical" href="https://coolcode.ca/contractpatterns/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#explorer">Skip to explorer</a><header><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><nav><a href="#method">Sources &amp; method</a><a href="{{SOURCE_URL}}">Source code</a></nav></header>
-<main><p><a href="#revisions">What changed in an existing disclosure?</a> · <a href="#contract-path">Follow an award through amendments</a></p><section class="hero"><div><p class="eyebrow" id="eyebrow">PUBLIC DATA / OPEN EVIDENCE</p><h1>Federal contracts and amendments</h1><p class="intro" id="intro">Search one year of federal disclosures by supplier, department, product or contract number. A reseller may be the named vendor.</p></div><aside class="receipt"><span>FROM THE SAVED RECORDS</span><!-- current-example --><p class="search-link"><a href="#query">Search contracts</a></p></aside></section>
+<main><p><a href="#revisions">What changed in an existing disclosure?</a> · <a href="#contract-path">Contract growth timelines</a></p><section class="hero"><div><p class="eyebrow" id="eyebrow">PUBLIC DATA / OPEN EVIDENCE</p><h1>Federal contracts and amendments</h1><p class="intro" id="intro">Search one year of federal disclosures by supplier, department, product or contract number. A reseller may be the named vendor.</p></div><aside class="receipt"><span>FROM THE SAVED RECORDS</span><!-- current-example --><p class="search-link"><a href="#query">Search contracts</a></p></aside></section>
 <div class="status"><p id="status" role="status">Loading saved public data…</p><p id="coverage"></p></div><div class="notice" id="notices"></div><section class="starters" aria-labelledby="try-title"><h2 id="try-title">Try a search</h2><p id="scope"></p><div id="examples"></div><p id="example-note" role="status"></p></section><section class="metrics" id="metrics" aria-label="Dataset overview"></section>
 <section id="explorer"><div class="section-head"><div><p class="eyebrow">EXPLORE THE EVIDENCE</p><h2 id="explorer-title">Follow the record.</h2></div><button id="export" disabled>Download filtered CSV</button></div>
 <div class="controls"><label>Search the saved records<input id="query" type="search" placeholder="Vendor, product, department or ID" autocomplete="off"></label><label>Snapshot<select id="snapshot"><option value="current">Latest capture</option></select></label><div id="facets" class="facets"></div><div id="extra-controls" class="facets"></div></div>
@@ -13,8 +13,32 @@
 <label>Search revisions <input type="search" id="revision-query" placeholder="Department, vendor, reference or field"></label> <label><input type="checkbox" id="money-only"> Amount changes only</label>
 <p role="status" id="revision-count"></p><label>Choose a revision <select id="revision-pick"></select></label><div id="revision-view"></div>
 <p><a href="./data/revisions.json">All changed fields (JSON)</a> · <a href="./feed.xml">Subscribe to capture summaries</a></p></section>
-<section id="contract-path"><h2>From award to amendments</h2><p id="chain-date"></p><p>These possible matches share a department, procurement ID and normalized vendor, with one award in the selected capture. Verify each filing. The rolling window can omit earlier or later records. Bars show the size of each reported total. Adding those totals would double count spending. Dates are reported contract dates and ties are sorted by reference. A separate amendment can itself be revised above.</p>
-<label>Search contract histories <input type="search" id="chain-query" placeholder="Vendor, department or number"></label><p role="status" id="chain-count"></p><label>Choose a contract <select id="chain-pick"></select></label><div id="chain-view"></div></section>
+<section id="contract-path">
+<p class="eyebrow">FEDERAL DISCLOSURES · CAD</p>
+<h2>From award to amendments</h2>
+<p id="chain-date"></p>
+<div class="path-controls">
+<label>Search contract histories <input type="search" id="chain-query" placeholder="Vendor, department or number"></label>
+<label>Explore contracts<select id="chain-sort">
+<option value="all">Most amendments first</option>
+<option value="multi">Two or more amendments</option>
+<option value="up">Largest increases in dollars</option>
+<option value="rate">Largest percentage increases</option>
+<option value="down">Largest reductions in dollars</option>
+<option value="check">Check the numbers or dates</option></select></label>
+<button id="chain-clear" type="button">Reset filters</button>
+</div>
+<p role="status" id="chain-count"></p>
+<div class="path-controls">
+<label>Choose a contract <select id="chain-pick"></select></label>
+<label>Bar measure<select id="chain-show"><option value="total">Reported total</option><option value="delta">Change since award</option><option value="amount">Individual amendment</option></select></label>
+</div>
+<p>Amendments are grouped by reporting quarter. The original contract date can repeat across filings. Approval dates may be unknown.</p>
+<details><summary>Which records can be compared?</summary>
+<p>These possible matches share a department, procurement ID and normalized vendor, with one award in the selected capture. Verify each filing. Reused IDs and gaps in the rolling year can affect a comparison. A reported total is the value on that disclosure. Adding totals would double count value. Actual payments may differ.</p>
+<p>For each amendment we subtract the original award from the reported total and divide by the positive original amount for the percentage. For a quarter with several filings we look for a single next amendment whose amount plus the preceding total equals its reported total, repeating to the cent. If that fails, no order is assumed. The latest comparable total can change with later filings.</p>
+<p><a href="#snapshot">Switch capture</a> · <a href="#revisions">Check disclosure revisions</a></p></details>
+<div id="chain-view"></div></section>
 <section class="history"><p class="eyebrow">THE RECORD OVER TIME</p><h2>Snapshot diary</h2><p><span id="archive-count">Saved captures</span> · <span id="archive-date">Archive dates loading</span></p><p>These are changes between our captures. A first capture establishes a baseline; it does not date the underlying events.</p><ol id="history"></ol><a href="./feed.xml">Subscribe to the change feed</a> · <a href="./data/history.json">Download archive index</a><div id="changes"></div></section>
 <section id="method" class="method"><div><p class="eyebrow">READ THE METHOD</p><h2 id="method-title">What the evidence can tell you.</h2><div id="explanation"></div></div><aside><h3>Sources &amp; collection</h3><ul id="sources"></ul><p id="cadence"></p><p>Filters and exports run in your browser. Following a wider search link sends its terms to the federal register. CoolCode records aggregate page opens without filter values.</p><a href="./data/current.json">Download current dataset</a></aside></section><section class="related"><h2>Keep investigating</h2><div id="related"></div><p>Looking for sport or regional development funding? <a href="https://coolcode.ca/granttrail/collections/">Search federal grants and contributions</a> by recipient, program and place. The agreements have their own disclosure records.</p></section></main>
 <footer><span>An independent CoolCode project.</span>{{ISSUE_LINK}}<a href="{{SOURCE_URL}}">Repository &amp; setup</a></footer></body></html>

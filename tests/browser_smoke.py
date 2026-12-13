@@ -13,6 +13,18 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   page.locator("#revision-pick option").first.wait_for(state="attached")
   page.check("#money-only");assert page.locator("#revision-view .paired > div").count()==2
   page.locator("#chain-view .filing").first.wait_for();assert page.locator("#chain-view .filing").count()>1
+  page.select_option("#chain-sort","multi")
+  assert page.locator("#chain-view .filing").count()>=3
+  page.select_option("#chain-show","amount")
+  assert "only the amendment" in page.locator("#chain-view").inner_text()
+  page.select_option("#chain-sort","down")
+  page.select_option("#chain-show","delta")
+  assert page.locator("#chain-view .decrease").count()>=1
+  page.fill("#chain-query","no_match_xyz90884")
+  assert "No contracts match" in page.locator("#chain-view").inner_text()
+  page.click("#chain-clear")
+  page.select_option("#chain-show","total")
+  assert page.locator("#chain-view .award-mark").count()>=1
   page.uncheck("#money-only")
   page.select_option('#growth','100')
   page.locator('#growth-rows button').first.click()

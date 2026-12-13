@@ -1,3 +1,5 @@
+import {timelines,path,selectGroups} from "./growth.mjs";
+export {timelines};
 const $ = (id) => document.getElementById(id);
 const el = (tag, s) => {
   const n = document.createElement(tag);
@@ -40,34 +42,6 @@ const matches = (s, q) =>
     .every((w) => s.toLowerCase().includes(w));
 let revisions = [],
   groups = [];
-export function timelines(rows) {
-  const by = new Map();
-  for (const r of rows) {
-    if (!r.group_key) continue;
-    if (!by.has(r.group_key)) by.set(r.group_key, []);
-    by.get(r.group_key).push(r);
-  }
-  return [...by.values()]
-    .filter(
-      (g) =>
-        g.filter((r) => r.kind === "Award").length === 1 &&
-        g.some((r) => r.kind === "Amendment") &&
-        g.every(
-          (r) =>
-            r.vendor_key &&
-            r.vendor_key === g[0].vendor_key &&
-            ["Award", "Amendment"].includes(r.kind),
-        ),
-    )
-    .map((g) =>
-      g.sort(
-        (a, b) =>
-          a.date.localeCompare(b.date) ||
-          a.reference.localeCompare(b.reference),
-      ),
-    )
-    .sort((a, b) => b.length - a.length);
-}
 function controls(key, items, title, render, want) {
   const menu = $(key + "-pick");
   menu.replaceChildren(...items.map((r) => new Option(title(r), r.id)));
@@ -131,72 +105,137 @@ function revisionsView() {
     p,
   );
 }
-export function showGroups(data) {
-  groups = timelines(data.records).map((rows) => ({
-    id: rows[0].group_key,
-    rows,
-  }));
-  $("chain-date").textContent =
-    "Selected capture " + data.captured_at.slice(0, 10);
-  function draw() {
-    const items = groups.filter((g) =>
-      matches(
-        [
-          g.id,
-          g.rows[0].vendor,
-          g.rows[0].department,
-          ...g.rows.map((r) => r.reference),
-        ].join(" "),
-        $("chain-query").value,
-      ),
-    );
-    controls(
-      "chain",
-      items,
-      (g) =>
-        g.rows[0].vendor +
-        " · " +
-        g.rows[0].contract +
-        " · " +
-        g.rows.length +
-        " filings",
-      (box, g) => {
-        const top = Math.max(
-          1,
-          ...g.rows.map((r) => Math.abs(r.reported_contract_value || 0)),
-        );
-        box.append(
-          el("h3", g.rows[0].vendor),
-          el("p", g.rows[0].department + " · " + g.rows[0].contract),
-        );
-        for (const r of g.rows) {
-          const line = el("div");
-          line.className = "filing";
-          const v = r.reported_contract_value;
-          line.append(
-            link(r.date + " · " + r.kind + " · " + r.reference, r.source_url),
-            el("strong", cash(v)),
-          );
-          const bar = el("div");
-          bar.style.width = (100 * Math.abs(v || 0)) / top + "%";
-          line.append(bar);
-          line.append(
-            el(
-              "small",
-              "Filed for " +
-                (r.reporting_quarter || "an unspecified quarter") +
-                (r.kind === "Amendment"
-                  ? " · amendment " + cash(r.amendment_value)
-                  : " · original " + cash(r.original_value)),
-            ),
-          );
-          box.append(line);
-        }
-      },
-    );
+const dollars = new Intl.NumberFormat("en-CA", {style:"currency", currency:"CAD"});
+const money = value => value == null ? "Unavailable" : dollars.format(value);
+const signed = value => value == null ? "Unavailable" : (value>0?"+":"") + money(value);
+function change(row) {
+  if (row.delta == null) return "Unavailable";
+  if (row.percent == null) return signed(row.delta);
+  const value = row.percent.toLocaleString("en-CA",{maximumFractionDigits:2,signDisplay:"exceptZero"});
+  return signed(row.delta)+" ("+value+"%)";
+}
+function chip(name, value) {
+  const card = el("div");
+  card.append(el("span",name),el("strong",value));
+  return card;
+}
+function showPath(box, group) {
+  const {award, parts, last, missingTime, inconsistent} = group;
+  box.append(
+    el("h3",award.vendor),
+    el("p",award.department+" · "+award.contract+" · "+(award.description || "No description")),
+  );
+  const metrics = el("div");
+  metrics.className="path-totals";
+  metrics.append(chip("Original award",money(award.original_value)),
+    chip("Latest comparable total",money(last)), chip("Change from award",change(group)));
+  box.append(metrics);
+  if (missingTime) box.append(el("p","Missing or inconsistent reporting periods prevent identifying a latest total."));
+  if (inconsistent) box.append(el("p","Original amounts differ. Check for a reused ID before comparing these records. Growth is withheld."));
+  if (parts.at(-1).ambiguous) box.append(el("p","Several filings share the last quarter without a clear order. No final value is inferred."));
+  if (award.original_value>0 && award.original_value<1)
+    box.append(el("p","The original amount is under a dollar. A very small base can produce an extreme percentage. Check the filing."));
+  const mode = $("chain-show").value;
+  const value = item => mode==="delta" ? item.delta : mode==="amount" ? item.row.amendment_value : item.row.reported_contract_value;
+  const values = parts.flatMap(part => part.rows.map(value)).filter(Number.isFinite);
+  if(mode==="total" && Number.isFinite(award.original_value)) values.push(award.original_value);
+  const low=Math.min(0,...values), high=Math.max(0,...values);
+  const position=n=>100*(n-low)/(high-low || 1);
+  function bar(parent, n, isAward) {
+    const track = el("div");
+    track.className="path-bar";
+    track.setAttribute("aria-hidden","true");
+    const fill=el("span");
+    fill.style.width=Math.abs(position(n)-position(0))+"%";
+    fill.style.left=position(Math.min(0,n))+"%";
+    fill.className=isAward?"original":n<0?"decrease":"increase";
+    const zero=el("i");
+    zero.style.left=position(0)+"%";
+    track.append(fill,zero);
+    if(mode==="total" && Number.isFinite(award.original_value)){
+      const marker=el("i");
+      marker.className="award-mark";
+      marker.style.left=position(award.original_value)+"%";
+      track.append(marker);
+    }
+    parent.append(track);
   }
-  $("chain-query").oninput = draw;
+  box.append(el("p",mode==="total"?"Each bar shows one reported total in CAD. The dashed line marks the original award.":
+    mode==="delta"?"Each bar shows a reported total minus the award in CAD. Reductions extend left of zero.":
+    "Each bar shows only the amendment amount in CAD. Reductions extend left of zero."));
+  const start = el("div");
+  start.className="filing award";
+  start.append(el("strong","Award · "+money(award.original_value)),
+    el("span","Contract date "+award.date+" · "+(award.reporting_quarter || "Quarter unavailable")));
+  if(mode==="total" && Number.isFinite(award.original_value)) bar(start,award.original_value,true);
+  start.append(link(award.reference+" ↗",award.source_url));
+  if(award.reported_contract_value!==award.original_value) start.append(el("span","Reported total on award filing "+money(award.reported_contract_value)));
+  box.append(start);
+  for (const part of parts) {
+    const section=el("div");
+    section.className="path-period";
+    section.append(el("h4",part.quarter+" · "+part.rows.length+(part.rows.length===1?" amendment":" amendments")));
+    if(part.ambiguous) section.append(el("p","Order unknown. Filings appear by reference within this quarter."));
+    else if(part.rows.length>1) section.append(el("p","Possible order based on the reported totals and changes. Approval dates are unknown."));
+    else if(!part.reconciled && !missingTime && !inconsistent)
+      section.append(el("p","This amount could not be reconciled to the previous total. Check for missing filings or a reused number."));
+    for (const item of part.rows) {
+      const {row}=item, n=value(item);
+      const line = el("div");
+      line.className="filing";
+      const focus=mode==="total"?"Reported total "+money(n):mode==="delta"?"Since award "+change(item):"Amendment "+signed(n);
+      line.append(el("strong",focus));
+      if(Number.isFinite(n)) bar(line,n,false);
+      const facts = [];
+      if(mode!=="total")facts.push("Total "+money(row.reported_contract_value));
+      if(mode!=="delta")facts.push("Since award "+change(item));
+      if(mode!=="amount")facts.push("Amendment "+signed(row.amendment_value));
+      line.append(el("span",facts.join(" · ")),link(row.reference+" ↗",row.source_url));
+      section.append(line);
+    }
+    box.append(section);
+  }
+}
+
+export function showGroups(data) {
+  groups = timelines(data.records).map(path);
+  $("chain-date").textContent = "Selected capture " + data.captured_at.slice(0,10) + " · " +
+    groups.length.toLocaleString("en-CA") + " possible contract histories. The filters here are independent of the disclosure search.";
+  function draw(want) {
+    const items = selectGroups(groups.filter(g=>
+      matches([g.id,g.award.vendor,g.award.department,g.award.reference,
+        ...g.parts.flatMap(p=>p.rows.map(x=>x.row.reference))].join(" "),$("chain-query").value)
+    ),$("chain-sort").value);
+    controls("chain",items,g=>g.award.vendor + " · " + g.award.contract + " · " +
+      g.count + (g.count===1?" amendment":" amendments"),
+      showPath,want);
+    if (!items.length) $("chain-view").append(el("p","No contracts match. Clear the search or choose another group."));
+  }
+  $("chain-query").oninput = () => draw();
+  $("chain-sort").onchange = () => draw();
+  $("chain-show").onchange = () => $("chain-pick").onchange();
+  $("chain-clear").onclick = () => {
+    $("chain-query").value="";
+    $("chain-sort").value="all";
+    draw();
+  };
   draw();
+}
+export function jumpToPath(row) {
+  const match=groups.find(g=>g.id===row.group_key);
+  if(!match) return null;
+  const button=el("button","View contract growth timeline");
+  button.type="button";
+  button.onclick=()=>{
+    $("chain-query").value=match.award.reference;
+    $("chain-sort").value="all";
+    $("chain-query").oninput();
+    $("chain-pick").value=match.id;
+    $("chain-pick").onchange();
+    $("chain-pick").focus({preventScroll:true});
+    $("contract-path").scrollIntoView();
+  };
+  return button;
 }
 export async function initRevisions(load) {
   try {

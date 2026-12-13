@@ -29,3 +29,31 @@
 .paired{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin:1rem 0}
 .paired>div{padding:1rem;background:#f2eee6}.paired>div+div{background:#e2f2ea}.paired h4{text-transform:capitalize;margin:.8rem 0 .25rem}
 .filing{margin:1rem 0}.filing strong{display:block}.filing div{height:.65rem;background:#187563;border-radius:2px}
+#contract-path{scroll-margin-top:1rem}
+#contract-path summary{color:var(--accent);font-weight:700;cursor:pointer}
+#contract-path :is(h2,h3,h4){margin:.6em 0 .25em;line-height:1.18}
+#contract-path h4{font-size:1.1rem}
+#chain-count{margin:.55rem 0;font-weight:700}
+.path-controls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:.8rem;align-items:end}
+.path-controls label{min-width:0;font-weight:650}
+.path-controls select{font-weight:400}
+.path-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.5rem}
+.path-totals>div{display:grid;align-content:start;padding:.8rem;background:var(--tint);font-variant-numeric:tabular-nums}
+.path-totals>div:last-child{background:#e2f2ea}
+.path-totals strong{font-size:1.15rem}
+.path-period{border-left:2px solid #baaba0;margin:.8rem 0 .8rem .5rem;padding-left:1.1rem}
+.path-period h4{position:relative}
+.path-period h4::before{content:'';position:absolute;left:-1.54rem;top:.25em;width:.7rem;height:.7rem;border-radius:50%;background:var(--accent)}
+.path-period p{margin:.2rem 0 .6rem}
+#chain-view .filing{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;padding:.7rem 0;margin:0;border-bottom:1px solid var(--line);font-size:.94rem;font-variant-numeric:tabular-nums}
+#chain-view .filing strong{font-size:1.08rem}
+#chain-view .award{background:#faf6f1;padding:.8rem}
+#chain-view .filing span{grid-column:1}
+#chain-view .path-bar{grid-column:1/-1;grid-row:2;background:#e8ecee;height:1rem;position:relative;margin:.15rem 0}
+.path-bar span,.path-bar i{position:absolute;inset-block:0}
+.path-bar i{border-left:1px solid #24363b}
+.path-bar .award-mark{border-left:2px dashed #141b21;inset-block:-.15rem}
+.path-bar .original{background:var(--accent)}
+.path-bar .increase{background:#147462}
+.path-bar .decrease{background:#a2383a}
+@media(max-width:760px){.path-controls,#chain-view .filing{grid-template-columns:minmax(0,1fr)}#contract-path{padding:.8rem}.path-period{padding-left:.8rem}.path-period h4::before{left:-1.25rem}}

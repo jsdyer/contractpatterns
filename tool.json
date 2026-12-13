@@ -1,13 +1,16 @@
 {
   "id": "contractpatterns",
   "title": "Contract Patterns",
-  "description": "Follow awards, amendments and repeated vendor relationships. Find patterns worth checking against the original disclosures.",
+  "description": "Trace federal contract growth from award to amendments. Compare increases, reductions and repeated awards to a vendor.",
   "category": "disclosures",
   "tags": [
     "contractpatterns",
     "disclosures",
     "public data",
-    "history"
+    "history",
+    "procurement",
+    "contract growth",
+    "amendments"
   ],
   "icon": "history",
   "url": "/contractpatterns/",
