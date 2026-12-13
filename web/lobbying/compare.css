@@ -1,0 +1,22 @@
+h1 {font-size:clamp(2.4rem,5vw,4rem)}
+#lookup,#ledger{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:1rem}
+#lookup label {display:grid;gap:.35rem;font-weight:650}
+#lookup input,#lookup select {font-weight:400;font-size:1rem;border:1px solid #94aeb7;border-radius:.35rem;padding:.55rem;width:100%;max-width:100%;min-width:0}
+#ledger>section,#results,#method{padding:1rem .9rem;border:1px solid var(--line);border-radius:.55rem;margin:1rem 0;background:white;overflow-wrap:anywhere}
+#ledger>section {margin:0;background:var(--paper)}
+#ledger h3 {margin:.25rem 0}
+#ledger p {font-size:.9rem}
+#ledger article {border-top:1px solid var(--line);padding:.6rem 0}
+#ledger button {margin-top:.6rem}
+#ledger small,#ledger b,#ledger a {display:block}
+#ledger a {color:var(--accent)}
+.key span {margin-left:.6rem;display:inline-block}
+.key span:before{content:"";display:inline-block;width:.8em;height:.8em;background:#8a5410;margin-right:.3em}
+.key span+span:before {background:var(--accent)}
+#months {display:grid;grid-template-columns: repeat(auto-fit,minmax(min(10rem,100%),1fr));gap:.4rem;margin-bottom:1rem}
+#months button {background:#fff;color:var(--ink);border:1px solid var(--line);font-size:.9rem;min-height:4.6rem;font-variant-numeric:tabular-nums;text-align:left}
+#months button:is(:hover,[aria-pressed=true]) {background:var(--tint);border:1px solid var(--accent)}
+#months span {display:block;font-weight:650}
+#months i {height:.4rem;margin-top:.4rem;background:#8a5410;display:block}
+#months i+i {background:var(--accent)}
+@media(max-width:650px){#lookup,#ledger{grid-template-columns:minmax(0,1fr)}#months{grid-template-columns:repeat(2,minmax(0,1fr))}#months button{padding:.45rem}#method,#results{padding:.7rem}}

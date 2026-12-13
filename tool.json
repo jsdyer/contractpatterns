@@ -1,7 +1,7 @@
 {
   "id": "contractpatterns",
   "title": "Contract Patterns",
-  "description": "Trace Canadian contract growth and rank suppliers by buyer. Follow U.S. prime contracts to reported Canadian subcontractors.",
+  "description": "Trace federal contracts, compare supplier names with lobbying records and follow Canadian recipients of U.S. subcontracts.",
   "category": "disclosures",
   "tags": [
     "contractpatterns",
@@ -13,7 +13,9 @@
     "amendments",
     "subcontracts",
     "recipients",
-    "USAspending"
+    "USAspending",
+    "lobbying",
+    "communications"
   ],
   "icon": "history",
   "url": "/contractpatterns/",
@@ -22,7 +24,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Rolling Canadian federal disclosures and a separate sample of U.S. subcontracts to Canadian recipients.",
+    "detail": "Federal contract disclosures, Canadian in-house communication reports from Lobby Trail and a separate U.S. subcontract sample.",
     "cadence": "Weekly"
   }
 }

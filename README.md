@@ -9,6 +9,7 @@ Try Adobe or Microsoft to find product mentions in English and French disclosure
 Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled.
 Compare the same disclosure between saved dates or follow a possible award and its separately reported amendments. The revision view compares fields recorded in both copies. Open Contract growth timelines to compare total value, change since award and the size of each individual amendment. Try Largest reductions to see decreases. The bars use reporting quarters because the original contract date often repeats.
 Open Who gets the contracts? to rank suppliers by number of buyers, record count or reported dollars. Choose a recipient, then a buyer to isolate its records. Switch to U.S. subcontracts to Canada to follow an agency through the prime contractor to a Canadian subrecipient. The CSV follows your search filters across all recipients.
+Open Lobbying records and search for a company or university. Pick a shared name and select a month to inspect separate procurement and in-house communication records. Follow any reference back to the government registers.
 <!-- /coolcode:guide -->
 
 [Who gets the contracts?](https://coolcode.ca/contractpatterns/recipients/)
@@ -84,3 +85,11 @@ The timeline uses the available disclosures from one snapshot, independently of 
 Quarters are ordered by year and quarter number. Within one quarter the program looks for exactly one next record where the preceding amount plus the filed change equals the next total, repeating until the quarter is exhausted. It labels this as a possible order. Any failure leaves ties in reference order without a chronology. A lone quarter-end observation can still be compared to the award even when intermediate changes are missing. An ambiguous final quarter, missing or conflicting periods, or inconsistent original values suppress the latest comparison. Rows include the disclosure reference and link. The filters for increases and reductions use comparable latest totals only.
 
 Run the existing tests and build before pushing. Future captures feed both views automatically.
+
+## One name, two registers
+
+[Compare shared names](https://coolcode.ca/contractpatterns/lobbying/) in the [federal contract disclosures](https://open.canada.ca/data/en/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b) and [Lobby Trail](https://coolcode.ca/lobbytrail/). The build creates a compact index from the current capture. It retains awards and amendments with reported vendors, using their contract dates and original award or amendment amounts separately. This date can repeat across amendments. It need not be the date on which a change was approved.
+
+When a visitor opens the comparison, the browser loads CoolCode's vendor index and Lobby Trail's federal index. It looks for full primary names shared by both sources, ignoring letter case and punctuation separators. It retains corporate suffixes and accents, omits ambiguous primary names and keys under four characters, and ignores aliases and consultant registrations. Visitor search can be broader than this underlying join. Selecting a name fetches its group of public reports from CoolCode, with an edition-size check. Search terms remain local and the URL can share a registry organization number and month. Following a reference opens the relevant government register.
+
+The charts use the intersection of the rolling contract window and the [federal in-house report](https://lobbycanada.gc.ca/en/open-data/) date range. The two sources refresh independently through their existing jobs. Missing disclosures, late reports and publication gaps can affect comparisons. A shared name is a possible match only. Neither date proximity nor any other feature here establishes a procurement relationship to lobbying activity.

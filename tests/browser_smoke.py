@@ -84,6 +84,30 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   page.set_viewport_size({'width':1280,'height':900})
   page.click('#reset')
   page.screenshot(path=str(ROOT/'browser-checks/recipients.png'))
+  import json
+  compact=json.loads((ROOT/'dist/data/vendor-register.json').read_text())
+  # Use a stand-in public register in CI. This keeps the smoke test offline.
+  labels=['Northern Example Inc.', 'Southern Example Ltd.']
+  row=[compact['end'],0,'Example-ref',100.00,0]
+  compact.update(names={name:[row] for name in labels})
+  page.route('**/vendor-register.json',lambda r:r.fulfill(json=compact))
+  registry=dict(entries=[[100+i,n,1,[],[],[]] for i,n in enumerate(labels)],buckets=1,sourceDate=compact['checked'],institutions=['Example office'],subjects=['Example subject'],**{'from':compact['start'],'to':compact['end']})
+  page.route('**/lobbytrail/index.json',lambda r:r.fulfill(json=registry))
+  page.route('**/lobbytrail/data/0.json',lambda r:r.fulfill(json={str(100+i):[[compact['end'],i,[0],[0]]] for i in range(2)}))
+  page.click('a[href="../lobbying/"]')
+  page.locator('#reports article').first.wait_for()
+  assert 'Northern Example' in page.inner_text('#heading')
+  page.set_viewport_size({'width':390,'height':844})
+  page.fill('#find','southern')
+  page.wait_for_function("document.getElementById('heading').textContent.includes('Southern')")
+  page.locator('#months button').last.click()
+  assert 'month=' in page.url
+  page.reload()
+  page.locator('#reports article').first.wait_for()
+  assert 'Southern' in page.inner_text('#heading')
+  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+  page.fill('#find','No match xyz')
+  assert not page.is_visible('#results')
   assert not errors,errors
   browser.close()
  server.shutdown()

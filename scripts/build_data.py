@@ -12,6 +12,8 @@ def assemble(root,stage):
     page = stage / 'index.html'
     page.write_text(page.read_text().replace('<!-- current-example -->', example_card(current, history)), encoding='utf-8')
     shutil.copytree(root/'data',stage/'data')
+    from lobby import register_rows
+    (stage/'data/vendor-register.json').write_text(json.dumps(register_rows(current),ensure_ascii=False,separators=(',',':'))+'\n')
     from recipients import canada
     (stage/'data/recipients.json').write_text(json.dumps(canada(current),ensure_ascii=False,separators=(',',':'))+'\n')
     (stage/'data/revisions.json').write_text(json.dumps(differences,ensure_ascii=False)+'\n')
