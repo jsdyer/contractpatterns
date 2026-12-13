@@ -8,8 +8,10 @@ Open https://coolcode.ca/contractpatterns/
 Try Adobe or Microsoft to find product mentions in English and French disclosure comments, including purchases through resellers. Older captures can lack comments. Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting.
 Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled.
 Compare the same disclosure between saved dates or follow a possible award and its separately reported amendments. The revision view compares fields recorded in both copies. Open Contract growth timelines to compare total value, change since award and the size of each individual amendment. Try Largest reductions to see decreases. The bars use reporting quarters because the original contract date often repeats.
-Open [Who gets the contracts?](https://coolcode.ca/contractpatterns/recipients/) to rank suppliers by number of buyers, record count or reported dollars. Choose a recipient, then a buyer to isolate its records. Switch to U.S. subcontracts to Canada to follow an agency through the prime contractor to a Canadian subrecipient. The CSV follows your search filters across all recipients.
+Open Who gets the contracts? to rank suppliers by number of buyers, record count or reported dollars. Choose a recipient, then a buyer to isolate its records. Switch to U.S. subcontracts to Canada to follow an agency through the prime contractor to a Canadian subrecipient. The CSV follows your search filters across all recipients.
 <!-- /coolcode:guide -->
+
+[Who gets the contracts?](https://coolcode.ca/contractpatterns/recipients/)
 
 ## Award recipients and subcontractors
 
