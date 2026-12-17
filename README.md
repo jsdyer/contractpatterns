@@ -9,10 +9,15 @@ Try Adobe or Microsoft to find product mentions in English and French disclosure
 Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled.
 Compare the same disclosure between saved dates or follow a possible award and its separately reported amendments. The revision view compares fields recorded in both copies. Open Contract growth timelines to compare total value, change since award and the size of each individual amendment. Try Largest reductions to see decreases. The bars use reporting quarters because the original contract date often repeats.
 Open Who gets the contracts? to rank suppliers by number of buyers, record count or reported dollars. Choose a recipient, then a buyer to isolate its records. Switch to U.S. subcontracts to Canada to follow an agency through the prime contractor to a Canadian subrecipient. The CSV follows your search filters across all recipients.
+Filter by Shared Services Canada to see this buyer’s notices in Bid Window, or choose Canadian Heritage to open Sport Support disclosures in Grant Trail. These links follow the department, without assuming that a particular supplier received a grant or won a tender.
 Open Lobbying records and search for a company or university. Pick a shared name and select a month to inspect separate procurement and in-house communication records. Follow any reference back to the government registers.
 <!-- /coolcode:guide -->
 
 [Who gets the contracts?](https://coolcode.ca/contractpatterns/recipients/)
+
+## Department links
+
+The [Canadian awards view](https://coolcode.ca/contractpatterns/recipients/#buyer=ssc-spc&rank=value) links the selected Canadian buyer or a single department path to related public files. Only the federal department code or its corresponding grant collection travels. Absent buyer IDs remain filtered with zero results. U.S. paths do not use these links. Review codes in `web/recipients/model.mjs` against Bid Window’s exact label mappings and Grant Trail’s collection configuration before extending either list.
 
 ## Award recipients and subcontractors
 

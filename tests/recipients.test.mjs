@@ -24,3 +24,12 @@ test('US paths keep different primes separate for the same agency',()=>{
   assert.equal(source(r),'https://www.usaspending.gov/award/CONT_1')
   assert.match(csv([r]),/"USD"/)
 })
+
+import {agencyLinks} from '../web/recipients/model.mjs'
+test('Canadian department links carry only codes, never the vendor or award',()=>{
+  assert.equal(agencyLinks('ssc-spc')[0].href,'https://coolcode.ca/bidwindow/?buyer=department%3Assc-spc#matches')
+  assert.equal(agencyLinks('pch')[0].href,'https://coolcode.ca/granttrail/#collection=sport-support')
+  assert.match(agencyLinks('pch')[0].label,/Sport Support/)
+  assert.deepEqual(agencyLinks('pCh'),[])
+  assert.deepEqual(agencyLinks('pc&vendor=example'),[])
+})

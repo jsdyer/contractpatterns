@@ -21,3 +21,7 @@ button:hover:enabled{color:#fff}
 #method{max-width:78ch}
 @media(max-width:850px){#filters{grid-template-columns:1fr 1fr}.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:490px){#filters{grid-template-columns:minmax(0,1fr)}.actions{gap:.6rem}.split section{padding:.85rem}.switch button{width:100%}}
+
+.onward{border-left:3px solid var(--accent);padding:.2rem .8rem;overflow-wrap:anywhere}
+.onward a,.onward small{display:block}
+.onward a{font-weight:650;margin-bottom:.25rem}

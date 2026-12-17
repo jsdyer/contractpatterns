@@ -1,4 +1,4 @@
-import {index,group,matches,csv,source,period,pair} from './model.mjs'
+import {index,group,matches,csv,source,period,pair,agencyLinks} from './model.mjs'
 const $=id=>document.getElementById(id)
 const fields=['q','buyer','period','rank']
 const node=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e}
@@ -38,7 +38,12 @@ async function load(state){
     options('period',dates.map(x=>[x,(us?'FY ':'')+x]),us?'All fiscal years':'All months')
     for(const id of fields){
       const value=state.get(id)||''
-      $(id).value=value.slice(0,200)
+      // A linked buyer can leave the rolling year. Preserve that selection
+      // and show zero rows rather than resetting to every department.
+      if(id==='buyer' && value && ![...$(id).options].some(o=>o.value===value)){
+        $(id).add(new Option(value.slice(0,80)+' (absent from this edition)',value))
+      }
+      $(id).value=id==='buyer'?value:value.slice(0,200)
       if($(id).tagName==='SELECT'&&$(id).selectedIndex<0)$(id).selectedIndex=0
     }
     choice=state.get('recipient')||''
@@ -77,7 +82,24 @@ function bar(container,label,detail,fraction,selected,choose){
   button.onclick=choose
   $(container).append(button)
 }
+function onward(container,row){
+  const box=$(container)
+  box.replaceChildren()
+  box.hidden=true
+  if(us || !row?.buyerId)return
+  for(const {label,href} of agencyLinks(row.buyerId)){
+    const a=node('a',label)
+    a.href=href
+    box.append(a)
+  }
+  if(box.childElementCount){
+    box.append(node('small',row.buyer+' · Department-wide records. This does not link a supplier to a particular tender or grant.'))
+    box.hidden=false
+  }
+}
 function render(){
+  onward('next-buyer',$('buyer').value ? rows.find(r=>r.buyerId===$('buyer').value) : null)
+  onward('next-path',null)
   $('leaders').replaceChildren()
   $('story').hidden=!ranked.length
   $('prev').disabled=pos===0
@@ -101,6 +123,7 @@ function render(){
   $('links').replaceChildren()
   const active=links.find(g=>g.key===partner)
   if(!active) partner=''
+  if(!$('buyer').value)onward('next-path',(active || (links.length===1 ? links[0] : null))?.rows[0])
   for(const link of links){
     const r=link.rows[0]
     const label=us?r.buyer+' → '+r.prime:r.buyer

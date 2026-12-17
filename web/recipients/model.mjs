@@ -38,3 +38,25 @@ export function csv(rows) {
   for(const r of rows) lines.push([r.buyer,r.prime,r.name,r.link && r.key!==r.name?r.key:'',r.date,r.ref,r.award,r.value,r.link?'USD':'CAD',source(r)])
   return lines.map(line=>line.map(quote).join(',')).join('\r\n')
 }
+
+// Only link to buyers supported by the other tools. The Canadian disclosure
+// organization code does not identify a supplier, solicitation or grant.
+const bidBuyers=new Set(('pwgsc-tpsgc dnd-mdn nrc-cnrc rcmp-grc ssc-spc nrcan-rncan '+
+  'csc-scc dfo-mpo pc dfatd-maecd ec ic oag-bvg aafc-aac cic cfia-acia esdc-edsc '+
+  'hc-sc tc irb-cisr cra-arc csa-asc elections').split(' '))
+const grantCollections=new Map([
+  ['pch','sport-support'],['cannor','northern-development'],
+  ['casdo-ocena','accessibility-standards'],['pacifican','pacific-development']
+])
+export function agencyLinks(id) {
+  const links=[]
+  if(bidBuyers.has(id))links.push({
+    label:'See this buyer’s tender notices in Bid Window',
+    href:'https://coolcode.ca/bidwindow/?'+new URLSearchParams({buyer:'department:'+id})+'#matches'
+  })
+  if(grantCollections.has(id))links.push({
+    label:id==='pch'?'Explore Sport Support grants in Grant Trail':'Explore this department’s grants in Grant Trail',
+    href:'https://coolcode.ca/granttrail/#'+new URLSearchParams({collection:grantCollections.get(id)})
+  })
+  return links
+}

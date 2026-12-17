@@ -63,6 +63,11 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   page.click('a[href="./recipients/"]')
   page.locator('#leaders button').first.wait_for(timeout=60000)
   assert 'CAD' in page.inner_text('#summary')
+  page.goto(page.url.split('#')[0]+'#buyer=unknown-department&rank=value')
+  page.wait_for_function("document.querySelector('#buyer').value==='unknown-department'")
+  assert 'No records' in page.inner_text('#summary')
+  assert not page.locator('#next-buyer').is_visible()
+  page.click('#reset')
   page.locator('#leaders button').nth(1).click()
   page.locator('#links button').first.click()
   assert 'path=' in page.url
