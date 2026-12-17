@@ -1,4 +1,5 @@
 from common import ROOT,save,fetch,sha
+from revisions import validate_identities
 import json,gzip,argparse,datetime,time,re,unicodedata,collections
 from urllib.parse import urlencode
 from decimal import Decimal,InvalidOperation
@@ -21,6 +22,7 @@ def normalize(raw):
   row={'id':r['owner_org']+'|'+r['reference_number'],'vendor':name,'vendor_key':vendor(name),'department':department,'department_id':r['owner_org'],'contract':contract or 'Not reported','group_key':r['owner_org']+'|'+contract if valid else None,'date':r['contract_date'],'year':r['contract_date'][:4],'kind':kind,'amount':amount(r.get('original_value') if kind=='Award' else r.get('amendment_value') if kind=='Amendment' else r.get('contract_value')),'original_value':amount(r.get('original_value')),'amendment_value':amount(r.get('amendment_value')),'reported_contract_value':amount(r.get('contract_value')),'reporting_quarter':r.get('reporting_period'),'reference':r['reference_number'],'description':r.get('description_en'),'source_url':'https://search.open.canada.ca/contracts/?'+urlencode({'search_text':r['reference_number']})}
   row.update({k:r.get(k) for k in TEXT_FIELDS})
   rows.append(row)
+ validate_identities(rows)
  groups=collections.defaultdict(list)
  for r in rows:
   if r['group_key']:groups[r['group_key']].append(r)
@@ -30,19 +32,45 @@ def normalize(raw):
   r['related_disclosures']=len(group)
  return rows
 
+def checked_page(result, offset, prior_total, previous_date):
+    """Reject incomplete comparison inputs before any new archive is written."""
+    total = result.get("total")
+    if (result.get("resource_id") != RESOURCE or result.get("offset") != offset
+            or result.get("sort") != "contract_date desc, _id asc"
+            or type(total) is not int or total < offset or result.get("total_was_estimated") is not False
+            or (prior_total is not None and total != prior_total)):
+        raise ValueError("Disclosure page identity, ordering or exact total changed")
+    rows = result["records"]
+    if not isinstance(rows, list) or len(rows) != min(1000, total - offset):
+        raise ValueError("Incomplete disclosure page")
+    headers = [f["id"] for f in result["fields"]]
+    if len(headers) != len(set(headers)) or not set(FIELDS).issubset(headers):
+        raise ValueError("Disclosure columns changed")
+    required = set(FIELDS)
+    for row in rows:
+        # Missing is different from an explicitly reported null.
+        if not isinstance(row, dict) or not required.issubset(row):
+            raise ValueError("Missing disclosure field")
+        current = datetime.date.fromisoformat(row["contract_date"]).isoformat()
+        if current != row["contract_date"] or (previous_date and current > previous_date):
+            raise ValueError("Unexpected disclosure date order")
+        previous_date = current
+    return rows, total, previous_date
+
+
 def main():
  p=argparse.ArgumentParser();p.add_argument('--seed',action='store_true');a=p.parse_args();end=datetime.date.today();start=end-datetime.timedelta(days=365)
  if a.seed:
   raw=json.load(gzip.open(ROOT/'.cache/contracts-12months.json.gz','rt'));meta=json.loads((ROOT/'.cache/contracts-12months-metadata.json').read_text());pages=meta['pages'];start=meta['start'];end=meta['end']
  else:
-  raw=[];pages=[];offset=0
+  raw=[];pages=[];offset=0;total=None;previous_date=None
   while True:
    url='https://open.canada.ca/data/en/api/3/action/datastore_search?'+urlencode({'resource_id':RESOURCE,'limit':1000,'offset':offset,'sort':'contract_date desc, _id asc','fields':','.join(FIELDS)})
    response=fetch(url);d=json.loads(response)
    if not d.get('success'):raise ValueError('CKAN source returned failure')
-   batch=d['result']['records'];pages.append({'url':url,'sha256':sha(response)})
+   batch,total,previous_date=checked_page(d['result'],offset,total,previous_date);pages.append({'url':url,'sha256':sha(response)})
    raw.extend(r for r in batch if start.isoformat()<=(r.get('contract_date') or '')<=end.isoformat())
-   if not batch or (batch[-1].get('contract_date') or '')<start.isoformat():break
+   if offset+len(batch)==total or previous_date<start.isoformat():break
    offset+=len(batch)
    if offset>500000:raise ValueError('Unexpected cohort size; retain prior dataset')
    time.sleep(.3)

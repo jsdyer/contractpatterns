@@ -55,6 +55,14 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   page.locator('#query').fill('');page.locator('#rows tr button').first.click();assert page.locator('#detail').is_visible()
   with page.expect_download() as download:page.locator('#export').click()
   assert download.value.suggested_filename.endswith('.csv')
+  # The first capture with bilingual columns must use the corrected index
+  # even though the preserved original has its old change count embedded.
+  previous = page.locator('#snapshot option',has_text='2026-12-09').first
+  if previous.count():
+   page.locator('#snapshot').select_option(value=previous.get_attribute('value'))
+   page.wait_for_function("document.getElementById('changes').innerText.includes('2026-12-09')",timeout=60000)
+   assert '0 added · 0 changed · 1,467 absent' in page.locator('#changes').inner_text()
+   assert '63602 changed' not in page.locator('#history').inner_text()
   page.locator('#snapshot').select_option(index=1);page.locator('#rows tr').first.wait_for(timeout=60000)
   page.locator('#detail').evaluate('(el)=>el.hidden=true')
   page.locator('body').press('Control+Home');(ROOT/'browser-checks').mkdir(exist_ok=True);page.screenshot(path=str(ROOT/'browser-checks/desktop.png'),full_page=True)

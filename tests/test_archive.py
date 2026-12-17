@@ -7,7 +7,7 @@ from unittest.mock import patch
 import common
 class ArchiveTests(unittest.TestCase):
  def test_changes_preserve_corrections_and_absence(self):
-  c=common.changes([{'id':'1','name':'old'},{'id':'2'}],[{'id':'1','name':'new'},{'id':'3'}]);self.assertEqual((c['added'],c['changed'],c['removed']),(1,1,1));self.assertFalse(c['initial'])
+  c=common.changes([{'id':'1','vendor':'old'},{'id':'2'}],[{'id':'1','vendor':'new'},{'id':'3'}]);self.assertEqual((c['added'],c['changed'],c['removed']),(1,1,1));self.assertFalse(c['initial'])
  def test_empty_duplicate_and_nan_records_rejected(self):
   for rows in [[],[{'id':'a'},{'id':'a'}],[{'id':'a','value':float('nan')}]]:
    with self.assertRaises(ValueError):common.validate({'schema':1,'records':rows,'sources':[{'url':'https://example.org'}]})

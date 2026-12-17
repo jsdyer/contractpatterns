@@ -2,6 +2,7 @@
 from pathlib import Path
 from datetime import datetime,timezone
 import gzip,hashlib,json,time,urllib.request
+from revisions import field_changes, index_rows, summarize
 ROOT=Path(__file__).resolve().parents[1]
 def now():return datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z')
 def sha(raw):return hashlib.sha256(raw).hexdigest()
@@ -27,9 +28,9 @@ def validate(data):
     return data
 
 def changes(before,after):
-    old={r['id']:r for r in before};new={r['id']:r for r in after}
-    added=sorted(new.keys()-old.keys());removed=sorted(old.keys()-new.keys());changed=sorted(k for k in old.keys()&new.keys() if old[k].get('_fingerprint',old[k])!=new[k].get('_fingerprint',new[k]))
-    return {'initial':not bool(old),'added':len(added),'removed':len(removed),'changed':len(changed),'examples':([{'kind':'added','after':new[k]} for k in added]+[{'kind':'changed','before':old[k],'after':new[k]} for k in changed]+[{'kind':'removed','before':old[k]} for k in removed])[:300]}
+    old, new = index_rows(before), index_rows(after)
+    changed = sorted(k for k in old.keys() & new.keys() if field_changes(old[k], new[k]))
+    return summarize(old, new, changed)
 
 def save(records,*,sources,coverage,warnings=None,extra=None):
     stamp=now();folder=ROOT/'data';folder.mkdir(exist_ok=True)
