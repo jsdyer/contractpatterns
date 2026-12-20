@@ -4,33 +4,47 @@
 <title>Federal lobbying reports and contract disclosures · Contract Patterns</title>
 <meta name="description" content="Find organization names in two Canadian federal registers. Compare awards, amendments and reported in-house lobbying communications by month.">
 <link rel="canonical" href="https://coolcode.ca/contractpatterns/lobbying/">
-<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="compare.css">
+<link rel="stylesheet" href="../style.css?v=explorer3"><link rel="stylesheet" href="../recipients/register.css?v=explorer3"><link rel="stylesheet" href="compare.css?v=explorer3">
 <script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
-<script type="module" src="compare.mjs"></script>
-</head><body data-tool-id="contractpatterns">
-<a class="skip" href="#lookup">Skip to filters</a><header><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><nav><a href="#method">Sources &amp; method</a><a href="https://github.com/jsdyer/contractpatterns">Source code</a></nav></header>
+<script type="module" src="compare.mjs?v=explorer3"></script>
+</head><body data-tool-id="contractpatterns" class="research">
+<a class="skip" href="#lookup">Skip to filters</a>
+<header class="top"><div class="frame">
+<a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a>
+<nav class="tool-views" aria-label="Tool views"><a href="../">Disclosures</a><a href="../recipients/">Recipients</a><a href="./" aria-current="page">Lobbying records</a></nav>
+<nav class="resources"><a href="#method">Method</a><a class="external" href="https://github.com/jsdyer/contractpatterns">GitHub</a></nav>
+</div></header>
+<section class="research-head" aria-labelledby="section-title"><div class="frame">
+<div><p class="eyebrow"><a href="../">Contract Patterns</a> <span aria-hidden="true">/</span> Lobbying records</p>
+<h1 id="section-title">One name, two registers</h1><p class="deck">Compare contract dates with reported in-house lobbying. A name match or shared month alone cannot establish influence.</p></div>
+<dl aria-label="Register coverage"><div><dt>Shared names</dt><dd id="shared-count">…</dd></div><div><dt>Comparison period</dt><dd id="dates-count">…</dd></div></dl>
+</div></section>
 <main>
-<nav class="tool-views" aria-label="Tool views"><a href="../">Awards &amp; amendments</a><a href="../recipients/">Who gets the contracts?</a><a href="./" aria-current="page">Lobbying records</a></nav>
-<p class="eyebrow">CONTRACT PATTERNS · CANADA</p>
-<h1>One name, two registers</h1>
-<p class="intro">Explore where an organization name appears in federal contract disclosures and in-house lobbying reports. A shared name needs checking. Dates alone cannot establish influence.</p>
-<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+<div class="filter-box">
 <div id="lookup">
-<label>Search shared names<input type="search" id="find" placeholder="Try a company or university"></label>
+<label>Search shared names<input type="search" id="find" placeholder="Try a company or university" autocomplete="off"></label>
 <label>Organization in Lobby Trail<select id="org"></select></label>
 </div>
 <p id="status" role="status">Checking both public indexes…</p>
+</div>
 <section id="results" hidden>
-<h2 id="heading"></h2>
-<p id="names"></p>
-<p><a id="trail">Full history in Lobby Trail</a> · <a id="share">Link to this selection</a></p>
-<p id="totals"></p>
-<div class="key"><strong>Monthly records</strong> <span>Contract dates</span> <span>Communications</span></div>
-<p>Choose a month to inspect both sets of records. Counts include amendments under the contract date reported, which can repeat the original award date.</p>
-<div id="months"></div>
+<div class="research-panel">
+<div class="panel-heading">
+  <h2 id="heading"></h2>
+  <div class="actions"><a id="trail">Lobby Trail history</a><a id="share">Link to this selection</a></div>
+</div>
+<div id="names"></div>
+<div class="chart-top">
+  <div class="key"><span>Contract dates</span><span>Communications</span></div>
+  <p id="totals"></p>
+</div>
+<div id="months" role="group" aria-label="Select a month to filter the two registers"></div>
+<p class="chart-hint">Counts use the same scale. An asterisk marks a partial month. Amendments may reuse the original award date.</p>
+</div>
+<h2 id="period-caption" aria-live="polite">All dates</h2>
 <div id="ledger">
-<section><h3>Contract disclosures</h3><p>Amounts in CAD. Amendments show the reported change where available.</p><div id="awards"></div></section>
-<section><h3>Reported communications</h3><p>Each report counts once, even when it names several institutions or subjects.</p><div id="reports"></div></section>
+<section class="research-panel" id="contract-side"><h3>Contract disclosures</h3><p>Amounts in CAD. Amendments show the reported change when available.</p><div id="awards"></div></section>
+<section class="research-panel" id="lobby-side"><h3>Reported communications</h3><p>Each report counts once, even if it lists several institutions or subjects.</p><div id="reports"></div></section>
 </div></section>
 <section id="method">
 <h2>How the registers line up</h2>
@@ -39,4 +53,8 @@
 <p>We require the same full primary name after adjusting case, punctuation and spaces. We keep accents and corporate suffixes. We omit ambiguous register names and never link by partial search, aliases or corporate family. Distinct organizations can still have the same name. Check both records before drawing conclusions. Neither register establishes that a communication concerned a contract.</p>
 <p>Search stays in this browser. CoolCode serves the contract index and the matching group of Lobby Trail records. Following an official source link opens a government site.</p>
 <p><a href="https://search.open.canada.ca/contracts/">Federal contracts</a> · <a href="https://lobbycanada.gc.ca/en/open-data/">Registry of Lobbyists</a> · <a href="https://coolcode.ca/lobbytrail/">Lobby Trail</a></p>
-</section></main></body></html>
+<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+</section>
+</main>
+<footer><span>An independent CoolCode project.</span><a href="https://coolcode.ca/report/?tool=contractpatterns" referrerpolicy="no-referrer">Report an issue</a><a href="https://github.com/jsdyer/contractpatterns">Repository &amp; setup</a></footer>
+</body></html>

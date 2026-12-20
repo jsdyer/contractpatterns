@@ -2,6 +2,10 @@ import {names, months} from './model.mjs';
 import {fold, source} from '../recipients/model.mjs';
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+const monthFmt = new Intl.DateTimeFormat('en-CA',{month:'short',timeZone:'UTC'});
+const dayFmt = new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const displayDate = iso => dayFmt.format(new Date(iso+'T12:00Z'));
+const monthName = iso => monthFmt.format(new Date(iso+'-01T12:00Z')).replace('.','');
 const formatter = new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
 const filing='https://lobbycanada.gc.ca/app/secure/ocl/lrs/do/cmmLgPblcVw?comlogId=';
 const cache=new Map();
@@ -20,7 +24,7 @@ function add(parent,tag,text) {
 function ledger(target, rows, isReport) {
   const root=$(target);
   root.replaceChildren();
-  add(root,'strong',rows.length+' matching records');
+  add(root,'strong',rows.length===1?'1 matching record':rows.length+' matching records');
   const list=add(root,'div','');
   let at=0;
   const more=add(root,'button','Show more records');
@@ -32,13 +36,14 @@ function ledger(target, rows, isReport) {
         add(article,'b',date);
         add(article,'div',offices.map(x=>reg.institutions[x]).join(' · ')||'No institution listed');
         add(article,'small',topics.map(x=>reg.subjects[x]).join(' · ')||'No subject listed');
-        add(article,'a','Report '+id+' ↗').href=filing+encodeURIComponent(id);
+        add(article,'a','Report '+id).href=filing+encodeURIComponent(id);
       } else {
         const [date,buyer,ref,amount,amended,name]=row;
         add(article,'b',date+' · '+(amended?'Amendment':'Award'));
         add(article,'div',contracts.buyers[buyer]);
         add(article,'small',name+' · '+(Number.isFinite(amount)?formatter.format(amount):'Amount unavailable'));
-        add(article,'a','Find '+ref+' ↗').href=source({ref});
+        add(article,'a','Find '+ref).href=source({ref});
+        add(article,'a','View in Disclosures').href='../#'+new URLSearchParams({q:ref});
       }
     }
     at+=10;
@@ -56,7 +61,8 @@ function choose(groups, period) {
   for (const button of $('months').children) button.setAttribute('aria-pressed',button.value===group.month);
   ledger('awards',group.awards,false);
   ledger('reports',group.reports,true);
-  $('status').textContent=matches.length+' shared names in these editions. Showing '+(group.month||'the whole comparison period')+'.';
+  $('status').textContent='Showing '+(group.month ? monthName(group.month)+' '+group.month.slice(0,4):'the whole comparison period')+'. Select a month to compare both registers.';
+  $('period-caption').textContent=group.month ? monthName(group.month)+' '+group.month.slice(0,4) : 'All dates';
 }
 async function show(period='') {
   const version=++ticket;
@@ -83,22 +89,36 @@ async function show(period='') {
     all.reports.sort((a,b)=>b[0].localeCompare(a[0]));
     const groups=[all,...parts];
     $('heading').textContent=current.org;
-    $('names').textContent='Vendor names · '+current.aliases.join(' / ')+' · Lobby Trail ID '+current.id;
+    const aliases=[...new Set(current.aliases.map(name=>name.toLowerCase()))].map(key=>current.aliases.find(name=>name.toLowerCase()===key));
+    $('names').textContent='Lobby Trail ID '+current.id;
+    if(aliases.length>1 || aliases[0]?.toLowerCase()!==current.org.toLowerCase()) $('names').append(' · Vendor names '+aliases.join(' / '));
+    const variants=add($('names'),'details','');
+    add(variants,'summary','Reported vendor spellings ('+current.aliases.length+')');
+    add(variants,'span',current.aliases.join(' / '));
     $('trail').href='https://coolcode.ca/lobbytrail/#org='+current.id;
     const changes=all.awards.filter(r=>r[4]).length;
-    $('totals').textContent=start+' to '+end+' · '+(all.awards.length-changes)+' awards · '+changes+' amendments · '+all.reports.length+' communication reports.';
+    const count=(n,noun)=>n+' '+noun+(n===1?'':'s');
+    $('totals').textContent=[count(all.awards.length-changes,'award'),count(changes,'amendment'),count(all.reports.length,'report')].join(' · ');
     const maximum=Math.max(1,...parts.flatMap(r=>[r.awards.length,r.reports.length]));
     $('months').replaceChildren();
     for (const group of groups) {
       const btn=add($('months'),'button','');
       btn.value=group.month;
-      const label=group.month ? group.month+(group.partial?' *':'') : 'All dates';
-      add(btn,'span',label);
-      add(btn,'small',group.awards.length+' / '+group.reports.length);
+      const label=group.month ? monthName(group.month)+' '+group.month.slice(0,4)+(group.partial?' (partial)':'') : 'All dates';
       btn.setAttribute('aria-label',label+' · '+group.awards.length+' contracts and amendments, '+group.reports.length+' communication reports');
-      if (group.month) {
-        for (const events of [group.awards,group.reports]) add(btn,'i','').style.width=(100*events.length/maximum)+'%';
+      btn.title=btn.getAttribute('aria-label');
+      const stamp=add(btn,'span',group.month?monthName(group.month)+(group.partial?'*':''):'All');
+      add(stamp,'small',group.month?group.month.slice(0,4):'dates');
+      const bars=add(btn,'div','');
+      bars.className='volume';
+      for (const events of [group.awards,group.reports]) {
+        const bar=add(bars,'i','');
+        bar.style.setProperty('--size',(100*events.length/maximum)+'%');
       }
+      const values=add(btn,'div','');
+      values.className='values';
+      add(values,'b',group.awards.length);
+      add(values,'b',group.reports.length);
       btn.onclick=()=>choose(groups,group.month);
     }
     $('results').hidden=false;
@@ -130,6 +150,8 @@ async function load() {
   $('edition').textContent='Contracts saved '+contracts.checked+' · Lobby Trail source dated '+reg.sourceDate+
     '. We compare only records within the shared window '+start+' to '+end+'.';
   matches=names(contracts.names,reg.entries);
+  $('shared-count').textContent=matches.length.toLocaleString('en-CA');
+  $('dates-count').textContent=displayDate(start)+' – '+displayDate(end);
   $('find').oninput=options;
   $('org').onchange=()=>{if (!$('org').value) options(); else show();};
   options();

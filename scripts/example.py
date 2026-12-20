@@ -24,7 +24,7 @@ def example_card(current, history):
     url = 'https://search.open.canada.ca/contracts/record/' + quote(row["department_id"], safe="") + ',' + quote(row["reference"], safe="")
     total = row.get("reported_contract_value")
     total_info = f' The cumulative contract value reported in this disclosure was {money(total)}.' if isinstance(total, (int, float)) and isfinite(total) else ''
-    return (f'<h2>{vendor}</h2><p>{department} reported an amendment of {amount} for {quarter}.</p>'
-            f'<details><summary>Inspect this amendment</summary><p>Disclosure {reference}. '
-            f'The {amount} figure is the incremental amendment.{total_info}</p>'
+    return (f'<details><summary>Example · {vendor} · +{amount}</summary>'
+            f'<p>{department} reported an amendment of {amount} for {quarter}. '
+            f'Disclosure {reference}.{total_info}</p>'
             f'<a href="{escape(url, quote=True)}">Open the federal disclosure</a></details>')

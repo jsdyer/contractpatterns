@@ -1,19 +1,73 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="application-name" content="{{TITLE}}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Canadian Federal Contract Awards and Amendments · CoolCode</title><link rel="stylesheet" href="./style.css"><link rel="alternate" type="application/rss+xml" href="./feed.xml" title="Snapshot diary"><script type="module" src="./app.mjs?v=diary2"></script>{{VISIT_COUNTER}}<link rel="canonical" href="https://coolcode.ca/contractpatterns/">
-</head>
-<body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#explorer">Skip to explorer</a><header><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><nav><a href="#method">Sources &amp; method</a><a href="{{SOURCE_URL}}">Source code</a></nav></header>
-<main><nav class="tool-views" aria-label="Tool views"><a href="./" aria-current="page">Awards &amp; amendments</a><a href="./recipients/">Who gets the contracts?</a><a href="./lobbying/">Lobbying records</a></nav><p><a href="#revisions">What changed in an existing disclosure?</a> · <a href="#contract-path">Contract growth timelines</a></p><section class="hero"><div><p class="eyebrow" id="eyebrow">PUBLIC DATA / OPEN EVIDENCE</p><h1>Federal contracts and amendments</h1><p class="intro" id="intro">Search one year of federal disclosures by supplier, department, product or contract number. A reseller may be the named vendor.</p></div><aside class="receipt"><span>FROM THE SAVED RECORDS</span><!-- current-example --><p class="search-link"><a href="#query">Search contracts</a></p></aside></section>
-<div class="status"><p id="status" role="status">Loading saved public data…</p><p id="coverage"></p></div><div class="notice" id="notices"></div><section class="starters" aria-labelledby="try-title"><h2 id="try-title">Try a search</h2><p id="scope"></p><div id="examples"></div><p id="example-note" role="status"></p></section><section class="metrics" id="metrics" aria-label="Dataset overview"></section>
-<section id="explorer"><div class="section-head"><div><p class="eyebrow">EXPLORE THE EVIDENCE</p><h2 id="explorer-title">Follow the record.</h2></div><button id="export" disabled>Download filtered CSV</button></div>
-<div class="controls"><label>Search the saved records<input id="query" type="search" placeholder="Vendor, product, department or ID" autocomplete="off"></label><label>Snapshot<select id="snapshot"><option value="current">Latest capture</option></select></label><div id="facets" class="facets"></div><div id="extra-controls" class="facets"></div></div>
-<button id="reset-search">Clear search and filters</button><p id="wider"></p><p id="results" tabindex="-1" aria-live="polite"></p><p><a href="#table-caption">Jump to matching records</a></p><section id="increases"><h3>Which amended totals grew the most?</h3>
-<p>Within your current search, compare the reported total on each amendment with the original value on that same disclosure. The difference may include earlier changes. A contract can appear several times. These figures cannot be added together or used to infer the procurement method.</p>
-<label>Minimum increase <select id="growth"><option value="0">Any increase</option><option value="25">25%</option><option value="50">50%</option><option value="100">100% (at least doubled)</option></select></label>
-<p id="growth-count"></p><div id="growth-rows"></div></section><div id="analysis" class="analysis"></div><div class="table-wrap"><table><caption id="table-caption" tabindex="-1">Matching records · Select the first column for details</caption><thead id="head"></thead><tbody id="rows"></tbody></table></div><p id="empty" hidden>No records match these filters. Clear the search or change a filter.</p><div class="pager"><button id="previous">Previous page</button><span id="page"></span><button id="next">Next page</button></div><section id="detail" class="detail" hidden aria-label="Selected source record"></section></section>
-<section id="revisions"><h2>What changed after publication?</h2><p>Across all saved dates, compare consecutive copies with the same department and disclosure reference. Only fields collected in both copies are compared. The capture dates bound when we noticed a change. The reason and exact edit time may be unknown.</p>
-<label>Search revisions <input type="search" id="revision-query" placeholder="Department, vendor, reference or field"></label> <label><input type="checkbox" id="money-only"> Amount changes only</label>
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="application-name" content="{{TITLE}}"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Contract Patterns · Canadian Federal Awards and Amendments · CoolCode</title><link rel="stylesheet" href="./style.css"><link rel="alternate" type="application/rss+xml" href="./feed.xml" title="Snapshot diary"><script type="module" src="./app.mjs?v=explorer3"></script>{{VISIT_COUNTER}}<link rel="canonical" href="https://coolcode.ca/contractpatterns/">
+<link rel="stylesheet" href="./explorer.css"></head>
+<body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#query">Skip to search</a>
+<header class="top"><div class="frame">
+  <a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a>
+  <nav class="tool-views" aria-label="Tool views"><a href="./" aria-current="page">Disclosures</a><a href="./recipients/">Recipients</a><a href="./lobbying/">Lobbying records</a></nav>
+  <nav class="resources"><a href="#method">Method</a><a href="{{SOURCE_URL}}" class="external">GitHub</a></nav>
+</div></header>
+<main class="contracts">
+<section class="banner">
+ <div class="frame hero">
+  <div class="search-block">
+   <p class="eyebrow" id="eyebrow">Canada · Federal procurement</p>
+   <h1>{{TITLE}}</h1>
+   <p class="intro" id="intro">Find a supplier, compare awards and trace how a contract changed.</p>
+   <form id="search" role="search">
+    <label><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" aria-label="Search disclosures by supplier, department, product or contract ID" type="search" placeholder="Supplier, product or ID" autocomplete="off" maxlength="180"></label>
+    <button type="submit">Search</button>
+   </form>
+   <div class="starters"><span>Try</span><div id="examples"></div></div>
+   <aside class="receipt"><!-- current-example --><a href="#query">Search contracts</a></aside>
+  </div>
+  <section class="chart" aria-label="Disclosures by contract month">
+   <div class="chart-top"><h2>Disclosures by contract month</h2><button id="clear-month" hidden>All months ×</button></div>
+   <div class="series"><span>Awards</span><span>Amendments</span><span>Standing offers &amp; arrangements</span></div>
+   <div id="monthly" role="group" aria-label="Filter by contract month"></div>
+   <p id="chart-info" aria-live="polite">Loading the saved disclosures…</p>
+   <p class="lag">Recent months may be incomplete. Amendments can keep the award date.</p>
+  </section>
+ </div>
+</section>
+<div class="frame">
+ <p id="load-state" role="status">Loading federal disclosures…</p>
+ <div id="explorer">
+  <section class="metrics" id="metrics" aria-label="Filtered disclosure totals"></section>
+  <div class="workbar">
+   <nav id="views" aria-label="Disclosure views">
+    <a href="#records" aria-current="page">Records</a><a href="#analysis">Repeat awards</a><a href="#increases">Increases</a>
+    <a href="#contract-path">Contract growth</a><a href="#revisions">Revisions</a><a href="#snapshots">Snapshots</a>
+   </nav>
+   <label class="snapshot"><span>Capture</span><select id="snapshot"><option value="current">Latest capture</option></select></label>
+  </div>
+  <section id="search-tools" aria-label="Filter disclosures">
+   <div class="controls">
+    <div id="facets" class="facets"></div><div id="extra-controls" class="facets"></div>
+    <button type="button" id="reset-search" title="Clear search and filters">Reset</button>
+   </div>
+   <div class="barline">
+    <div><span id="results" tabindex="-1" aria-live="polite"></span><span id="filter-note"></span></div>
+    <button id="export" disabled><svg viewBox="0 0 20 20" width="16" height="16" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v4h16v-4"/></svg>Download CSV</button>
+   </div>
+   <div id="wider"></div>
+  </section>
+  <section id="records">
+   <div class="table-wrap"><table><caption id="table-caption" tabindex="-1">Matching records. Select a supplier for its disclosure and source.</caption><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+   <p id="empty" hidden>No matching records. Try another spelling or reset the filters.</p>
+   <div class="pager"><button id="previous">Previous page</button><span id="page"></span><button id="next">Next page</button></div>
+  </section>
+  <section id="analysis" class="analysis" hidden aria-label="Repeated awards and departments"></section>
+  <section id="increases" class="workspace" hidden><h2>Largest increases since award</h2>
+   <p>Compare the reported total on each amendment with the original award. The difference may include earlier changes. A contract can appear more than once. Adding these figures would double count changes.</p>
+   <label>Minimum increase <select id="growth"><option value="0">Any increase</option><option value="25">25%</option><option value="50">50%</option><option value="100">100% (at least doubled)</option></select></label>
+   <p id="growth-count"></p><div id="growth-rows"></div>
+  </section>
+<section class="workspace" id="revisions" hidden><h2>What changed after publication?</h2><p>Across all saved dates, compare consecutive copies with the same department and disclosure reference. Only fields collected in both copies are compared. The captures show when a change was first visible. They cannot tell us the exact edit time or the reason.</p>
+<div class="revision-controls"><label>Search revisions <input type="search" id="revision-query" placeholder="Department, vendor, reference or field"></label> <label><input type="checkbox" id="money-only"> Amount changes only</label></div>
 <p role="status" id="revision-count"></p><label>Choose a revision <select id="revision-pick"></select></label><div id="revision-view"></div>
 <p><a href="./data/revisions.json">All changed fields (JSON)</a> · <a href="./feed.xml">Subscribe to capture summaries</a></p></section>
-<section id="contract-path">
+<section class="workspace" id="contract-path" hidden>
 <p class="eyebrow">FEDERAL DISCLOSURES · CAD</p>
 <h2>From award to amendments</h2>
 <p id="chain-date"></p>
@@ -39,6 +93,11 @@
 <p>For each amendment we subtract the original award from the reported total and divide by the positive original amount for the percentage. For a quarter with several filings we look for a single next amendment whose amount plus the preceding total equals its reported total, repeating to the cent. If that fails, no order is assumed. The latest comparable total can change with later filings.</p>
 <p><a href="#snapshot">Switch capture</a> · <a href="#revisions">Check disclosure revisions</a></p></details>
 <div id="chain-view"></div></section>
-<section class="history"><p class="eyebrow">THE RECORD OVER TIME</p><h2>Snapshot diary</h2><p><span id="archive-count">Saved captures</span> · <span id="archive-date">Archive dates loading</span></p><p>We match each disclosure by department and reference. “Changed” means at least one field collected on both dates changed. New columns and changes in the number of related contracts don’t count. Records can leave the rolling window as they age. The first capture sets the baseline.</p><ol id="history"></ol><a href="./feed.xml">Subscribe to the change feed</a> · <a href="./data/history.json">Download archive index</a><p>The index recalculates changes from the original captures. Older downloads preserve the counts first recorded, which could include changes to our import format.</p><div id="changes"></div></section>
-<section id="method" class="method"><div><p class="eyebrow">READ THE METHOD</p><h2 id="method-title">What the evidence can tell you.</h2><div id="explanation"></div></div><aside><h3>Sources &amp; collection</h3><ul id="sources"></ul><p id="cadence"></p><p>Filters and exports run in your browser. Following a wider search link sends its terms to the federal register. CoolCode records aggregate page opens without filter values.</p><a href="./data/current.json">Download current dataset</a></aside></section><section class="related"><h2>Keep investigating</h2><div id="related"></div><p>Looking for sport or regional development funding? <a href="https://coolcode.ca/granttrail/collections/">Search federal grants and contributions</a> by recipient, program and place. The agreements have their own disclosure records.</p></section></main>
+<section class="workspace history" id="snapshots" hidden><p class="eyebrow">THE RECORD OVER TIME</p><h2>Snapshot diary</h2><p><span id="archive-count">Saved captures</span> · <span id="archive-date">Archive dates loading</span></p><p>We match each disclosure by department and reference. “Changed” means at least one field collected on both dates changed. New columns and changes in the number of related contracts don’t count. Records can leave the rolling window as they age. The first capture sets the baseline.</p><ol id="history"></ol><a href="./feed.xml">Subscribe to the change feed</a> · <a href="./data/history.json">Download archive index</a><p>The index recalculates changes from the original captures. Older downloads preserve the counts first recorded, which could include changes to our import format.</p><div id="changes"></div></section>
+</div>
+<dialog id="record-dialog" aria-label="Disclosure details">
+ <div class="dialog-bar"><strong>Federal disclosure · CAD</strong><button id="close-detail" type="button">Close ×</button></div>
+ <section id="detail" class="detail" aria-label="Selected source record"></section>
+</dialog>
+<section id="method" class="method"><div><p class="eyebrow">Sources and limitations</p><h2 id="method-title">Reading the disclosures</h2><div id="notices"></div><p id="scope"></p><div id="explanation"></div></div><aside><h3>Sources &amp; collection</h3><p id="coverage"></p><p id="status" role="status"></p><ul id="sources"></ul><p id="cadence"></p><p>Filters and exports run in your browser. Following a wider search link sends its terms to the federal register. CoolCode records aggregate page opens without filter values.</p><a href="./data/current.json">Download current dataset</a></aside></section><p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p><section class="related"><h2>Keep investigating</h2><div id="related"></div><p>Looking for sport or regional development funding? <a href="https://coolcode.ca/granttrail/collections/">Search federal grants and contributions</a> by recipient, program and place. The agreements have their own disclosure records.</p></section></div></main>
 <footer><span>An independent CoolCode project.</span>{{ISSUE_LINK}}<a href="{{SOURCE_URL}}">Repository &amp; setup</a></footer></body></html>

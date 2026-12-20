@@ -11,7 +11,50 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   import os;browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"));page=browser.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_address[1]}/');page.locator('#rows tr').first.wait_for(timeout=60000)
   page.locator("#revision-pick option").first.wait_for(state="attached")
+  def view(name):
+   page.click(f'#views a[href="#{name}"]')
+   assert page.is_visible('#'+name)
+   assert page.locator('#views [aria-current="page"]').get_attribute('href')=='#'+name
+  assert page.locator('#monthly button').count() in (12,13)
+  month=page.locator('#rows .cell-date').first.inner_text()[:7]
+  column=page.locator(f'#monthly [data-month="{month}"]')
+  column.click()
+  assert column.get_attribute('aria-pressed')=='true'
+  assert all(d.startswith(month) for d in page.locator('#rows .cell-date').all_text_contents())
+  assert int(page.locator('#metrics strong').first.inner_text().replace(',',''))>0
+  with page.expect_download() as selection:page.click('#export')
+  import csv
+  with open(selection.value.path(),encoding='utf-8-sig',newline='') as f:
+   exported=list(csv.DictReader(f))
+   assert len(exported)==int(page.locator('#metrics strong').first.inner_text().replace(',',''))
+   assert all(r['Contract date'].startswith(month) for r in exported)
+  page.click('#clear-month')
+  page.get_by_role('button',name='Amount (CAD)',exact=True).click()
+  assert page.locator('#head [aria-sort="descending"]').count()==1
+  page.click('#next')
+  assert 'Page 2 ' in page.inner_text('#page')
+  page.click('#previous')
+  page.click('#reset-search')
+  view('analysis')
+  if page.is_visible('#analysis button.more'):
+   before = page.locator('#analysis summary').count()
+   page.click('#analysis button.more')
+   assert page.locator('#analysis summary').count()>before
+  page.check('#all-windows')
+  assert 'ranked by award count' in page.inner_text('#analysis')
+  page.uncheck('#all-windows')
+  page.locator('#analysis summary').first.click()
+  page.locator('#analysis details button').first.click()
+  assert page.is_visible('#record-dialog')
+  page.keyboard.press('Escape')
+  page.locator('#analysis button.rank').first.click()
+  assert page.is_visible('#records') and page.input_value('#filter-department')
+  assert set(page.locator('#rows .cell-department').all_text_contents())=={page.input_value('#filter-department')}
+  page.click('#reset-search')
+  view('revisions')
   page.check("#money-only");assert page.locator("#revision-view .paired > div").count()==2
+  page.uncheck("#money-only")
+  view('contract-path')
   page.locator("#chain-view .filing").first.wait_for();assert page.locator("#chain-view .filing").count()>1
   page.select_option("#chain-sort","multi")
   assert page.locator("#chain-view .filing").count()>=3
@@ -25,11 +68,13 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
   page.click("#chain-clear")
   page.select_option("#chain-show","total")
   assert page.locator("#chain-view .award-mark").count()>=1
-  page.uncheck("#money-only")
+  view('increases')
   page.select_option('#growth','100')
   page.locator('#growth-rows button').first.click()
   assert page.locator('#detail a').first.is_visible()
+  page.click('#close-detail')
   page.select_option('#growth','0')
+  view('records')
   page.evaluate('scrollTo(0,0)')
   page.set_viewport_size({'width':390,'height':844})
   example=page.locator('.receipt summary')
@@ -53,18 +98,22 @@ with socketserver.TCPServer(('127.0.0.1',0),Handler) as server:
    assert 'adobe' in page.locator('.match-note').first.inner_text().lower()
   page.locator('#reset-search').click()
   page.locator('#query').fill('');page.locator('#rows tr button').first.click();assert page.locator('#detail').is_visible()
+  page.keyboard.press('Escape')
+  assert page.locator('#rows tr button').first.evaluate("el=>el===document.activeElement")
   with page.expect_download() as download:page.locator('#export').click()
   assert download.value.suggested_filename.endswith('.csv')
   # The first capture with bilingual columns must use the corrected index
   # even though the preserved original has its old change count embedded.
   previous = page.locator('#snapshot option',has_text='2026-12-09').first
   if previous.count():
+   view('snapshots')
    page.locator('#snapshot').select_option(value=previous.get_attribute('value'))
    page.wait_for_function("document.getElementById('changes').innerText.includes('2026-12-09')",timeout=60000)
    assert '0 added · 0 changed · 1,467 absent' in page.locator('#changes').inner_text()
    assert '63602 changed' not in page.locator('#history').inner_text()
-  page.locator('#snapshot').select_option(index=1);page.locator('#rows tr').first.wait_for(timeout=60000)
-  page.locator('#detail').evaluate('(el)=>el.hidden=true')
+  view('records')
+  page.locator('#snapshot').select_option(index=0);page.locator('#rows tr').first.wait_for(timeout=60000)
+  assert not page.is_visible('#record-dialog')
   page.locator('body').press('Control+Home');(ROOT/'browser-checks').mkdir(exist_ok=True);page.screenshot(path=str(ROOT/'browser-checks/desktop.png'),full_page=True)
   page.set_viewport_size({'width':390,'height':844});page.screenshot(path=str(ROOT/'browser-checks/mobile.png'),full_page=True)
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), page.evaluate("Array.from(document.querySelectorAll('body *')).filter(el=>el.getBoundingClientRect().right>innerWidth+1 && !el.closest('.table-wrap, .heat-scroll, #history')).map(el=>({tag:el.tagName,cls:el.className,width:el.getBoundingClientRect().width,text:el.textContent.slice(0,120)})).slice(0,12)")

@@ -18,3 +18,44 @@ test('rank individual disclosures without summing repeated procurement IDs',()=>
  const a={kind:'Amendment',original_value:100,reported_contract_value:200,amendment_value:4};
  assert.deepEqual(amendmentChanges([a,{...a,original_value:0},{...a,reported_contract_value:null},{...a,kind:'Award'},{...a,reported_contract_value:199}],100),[{r:a,change:100,percent:100}]);
 });
+
+import {byMonth,ordered,analyse} from '../web/model.mjs';
+test('contract months cross a year boundary, retain empty months and count all types',()=>{
+ const months=byMonth([
+  {kind:'Award',date:'2025-12-31'},
+  {kind:'Amendment',date:'2026-02-01',amount:-25},
+  {kind:'Standing offer / supply arrangement',date:'2026-02-05'}
+ ],'2025-12-15','2026-02-19');
+ assert.deepEqual(months,[
+  {key:'2025-12',count:1,awards:1,amendments:0,other:0},
+  {key:'2026-01',count:0,awards:0,amendments:0,other:0},
+  {key:'2026-02',count:2,awards:0,amendments:1,other:1}
+ ]);
+});
+test('ordering keeps missing values last and leaves the input order intact',()=>{
+ const data=[null,20,3,-1].map(amount=>({amount}));
+ assert.deepEqual(ordered(data,'amount',false).map(r=>r.amount),[-1,3,20,null]);
+ assert.deepEqual(ordered(data,'amount',true).map(r=>r.amount),[20,3,-1,null]);
+ assert.deepEqual(data.map(r=>r.amount),[null,20,3,-1]);
+ assert.equal(ordered(data,''),data);
+});
+test('repeated award links use only awards and totals never include cumulative amendments',()=>{
+ const row={vendor:'Réseau',vendor_key:'reseau',department:'X',date:'2026-04-09',amount:20,kind:'Award'};
+ const data=[{...row,id:'a'},{...row,id:'b'},{...row,id:'c',kind:'Amendment',reported_contract_value:100}];
+ const result=analyse(data,{days:'7'});
+ assert.equal(result.value,40);
+ assert.equal(result.awards,2);
+ assert.equal(result.amendments,1);
+ assert.equal(result.groups[0].vendor,'Réseau');
+ assert.deepEqual(result.groups[0].ids,['a','b']);
+ const cache=new Map();
+ for(const r of data)assert.equal(indexRecord(r,cache),indexRecord(r));
+});
+
+import {busiestPerPair} from '../web/model.mjs';
+test('repeat list takes the busiest window per normalized supplier and buyer, preserving the full ranking',()=>{
+ const pair={vendorKey:'resort',department:'A'};
+ const groups=[{...pair,value:10},{...pair,value:9},{...pair,department:'B',value:7},{...pair,vendorKey:'other',value:2}];
+ assert.deepEqual(busiestPerPair(groups).map(x=>x.value),[10,7,2]);
+ assert.equal(groups.length,4);
+});

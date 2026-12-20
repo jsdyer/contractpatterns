@@ -168,7 +168,7 @@ function showPath(box, group) {
   start.append(el("strong","Award · "+money(award.original_value)),
     el("span","Contract date "+award.date+" · "+(award.reporting_quarter || "Quarter unavailable")));
   if(mode==="total" && Number.isFinite(award.original_value)) bar(start,award.original_value,true);
-  start.append(link(award.reference+" ↗",award.source_url));
+  start.append(link(award.reference,award.source_url));
   if(award.reported_contract_value!==award.original_value) start.append(el("span","Reported total on award filing "+money(award.reported_contract_value)));
   box.append(start);
   for (const part of parts) {
@@ -190,7 +190,7 @@ function showPath(box, group) {
       if(mode!=="total")facts.push("Total "+money(row.reported_contract_value));
       if(mode!=="delta")facts.push("Since award "+change(item));
       if(mode!=="amount")facts.push("Amendment "+signed(row.amendment_value));
-      line.append(el("span",facts.join(" · ")),link(row.reference+" ↗",row.source_url));
+      line.append(el("span",facts.join(" · ")),link(row.reference,row.source_url));
       section.append(line);
     }
     box.append(section);
@@ -227,6 +227,8 @@ export function jumpToPath(row) {
   const button=el("button","View contract growth timeline");
   button.type="button";
   button.onclick=()=>{
+    button.closest("dialog")?.close();
+    document.querySelector('#views a[href="#contract-path"]').click();
     $("chain-query").value=match.award.reference;
     $("chain-sort").value="all";
     $("chain-query").oninput();

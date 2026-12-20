@@ -1,14 +1,14 @@
 export default {
   "title": "Contract Patterns",
-  "intro": "Search one year of federal disclosures by supplier, department, product or contract number. A reseller may be the named vendor.",
-  "eyebrow": "FEDERAL PROCUREMENT / REPORTED CONTRACTS",
-  "accent": "#72513a",
-  "tint": "#f2e9df",
+  "intro": "Find a supplier, compare awards and trace how a contract changed.",
+  "eyebrow": "Canada · Federal procurement",
+  "accent": "#086a59",
+  "tint": "#e4f1e8",
   "method": [
-    "The rolling collection covers disclosures whose reported contract date lies in the preceding 12 months. This is not a complete amendment census: an amendment may retain an older original contract date.",
-    "The source explicitly warns that submissions are unaudited. Disclosure thresholds and procurement rules vary. Amount bands are exploratory controls, not legal tests. Clusters must be checked against source documents before drawing conclusions.",
-    "Vendor normalization folds case, punctuation and whitespace; it does not resolve corporate identities or merge similarly named companies by inference. Contract links require both department and a nonempty procurement identifier. Missing or ambiguous links remain explicit.",
-    "Award amounts and incremental amendments are kept separate from cumulative reported contract values. Never sum cumulative values as new spending. Reporting quarter is retained because contract date does not necessarily date amendment approval."
+    "The collection covers federal disclosures with contract dates in a rolling 12-month window. Recent months may be incomplete. Amendments can retain an older contract date and fall outside this window.",
+    "Departments report these figures. The records are unaudited. Procurement rules and thresholds vary. Repeated awards are leads for further research. They cannot establish contract splitting.",
+    "Supplier matching ignores case, punctuation and accents. Names can refer to different businesses. Check the department, procurement identifier and original record before linking disclosures.",
+    "The Amount column uses the original award or the change reported in an amendment. Adding cumulative totals would count the same money more than once. Reporting quarters may differ from approval dates."
   ],
   "id": "contractpatterns",
   "explorer-title": "Search contract disclosures",
@@ -30,7 +30,7 @@ export default {
   "columns": [
     {
       "key": "vendor",
-      "label": "Reported vendor"
+      "label": "Supplier"
     },
     {
       "key": "department",
@@ -42,7 +42,7 @@ export default {
     },
     {
       "key": "kind",
-      "label": "Record type"
+      "label": "Type"
     },
     {
       "key": "amount",
@@ -67,17 +67,17 @@ export default {
   "controls": [
     {
       "key": "min",
-      "label": "Minimum award / amendment (CAD)",
+      "label": "Minimum CAD",
       "type": "number"
     },
     {
       "key": "max",
-      "label": "Maximum award / amendment (CAD)",
+      "label": "Maximum CAD",
       "type": "number"
     },
     {
       "key": "days",
-      "label": "Award cluster window",
+      "label": "Repeat window",
       "options": [
         {
           "value": "7",

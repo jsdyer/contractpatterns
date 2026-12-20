@@ -11,18 +11,69 @@ export function clusters(rows,days){
    right=Math.max(right,left+1);while(right<records.length&&(dates[right]-dates[left])/86400000<=days)right++;
    // A later interval is a subset exactly when its right endpoint has not advanced.
    if(right-left<2||right<=furthest)continue;furthest=right;
-   const set=records.slice(left,right);result.push({label:records[left].vendor+' · '+records[left].department,value:set.length,total:sum(set,'amount'),start:records[left].date,end:set.at(-1).date,ids:set.map(r=>r.id)});
+   const set=records.slice(left,right);result.push({vendor:records[left].vendor,vendorKey:records[left].vendor_key,department:records[left].department,label:records[left].vendor+' · '+records[left].department,value:set.length,total:sum(set,'amount'),start:records[left].date,end:set.at(-1).date,ids:set.map(r=>r.id)});
   }
  }
  return result.sort((a,b)=>b.value-a.value||b.total-a.total);
 }
-export function analyse(rows,state,data){const groups=clusters(rows,Number(state.days)||30),awards=rows.filter(r=>r.kind==='Award'),amendments=rows.filter(r=>r.kind==='Amendment');return{metrics:[{label:'Disclosures selected',value:rows.length,note:'Not unique contracts'},{label:'Reported original award value',value:'$'+sum(awards,'amount').toLocaleString('en-CA',{maximumFractionDigits:0}),note:'Award rows only; not cumulative totals'},{label:'Amendment records',value:amendments.length,note:'Dates can retain original award date'},{label:'Repeated-award windows',value:groups.length,note:`Within ${state.days} days; investigation leads`}],panels:[{title:'Repeated awards in selected window',items:groups.map(g=>({...g,label:g.label+' · '+g.start+' to '+g.end})),note:'Amount bands apply to the selected award rows. Overlapping subset windows are suppressed; these are not findings of contract splitting.'},{title:'Disclosure rows by department',items:counts(rows,'department'),note:'Open a row to inspect the possible department/procurement chain and ambiguity flags.'}]};}
+// Clusters are ranked by award count, then by amount. Keep the first
+// window per pair without removing any from the underlying calculations.
+export function busiestPerPair(groups) {
+ const seen=new Set();
+ return groups.filter(group=>{
+   const key=JSON.stringify([group.department,group.vendorKey]);
+   if(seen.has(key))return false;
+   seen.add(key);
+   return true;
+ });
+}
+
+// The month axis spans the capture even when a search has no matches.
+export function byMonth(rows,start,end) {
+ const months=new Map();
+ for(let key=start.slice(0,7);key<=end.slice(0,7);) {
+   months.set(key,{key,awards:0,amendments:0,other:0,count:0});
+   const [year,month]=key.split('-').map(Number);
+   key=month===12?(year+1)+'-01':year+'-'+String(month+1).padStart(2,'0');
+ }
+ for(const row of rows) {
+   const item=months.get(row.date?.slice(0,7));
+   if(!item)continue;
+   item.count++;
+   if(row.kind==='Award')item.awards++;
+   else if(row.kind==='Amendment')item.amendments++;
+   else item.other++;
+ }
+ return [...months.values()];
+}
+
+export function ordered(rows,key,descending) {
+ if(!key)return rows;
+ const collator=new Intl.Collator('en-CA',{numeric:true,sensitivity:'base'});
+ return [...rows].sort((a,b)=>{
+   const x=a[key], y=b[key];
+   if(x==null||y==null)return (x==null)-(y==null);
+   const diff=typeof x==='number'&&typeof y==='number'?x-y:collator.compare(x,y);
+   return descending?-diff:diff;
+ });
+}
+export function analyse(rows,state) {
+ const awards=rows.filter(r=>r.kind==='Award');
+ return {awards:awards.length,value:sum(awards,'amount'),
+   amendments:rows.filter(r=>r.kind==='Amendment').length,
+   departments:counts(rows,'department'),groups:clusters(awards,Number(state.days)||30)};
+}
 
 export const narrativeFields=['description','description_fr','comments_en','comments_fr','additional_comments_en','additional_comments_fr'];
 const searchable=['vendor','department','department_id','contract','reference','date','kind','reporting_quarter',...narrativeFields];
 export const fold=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-export function indexRecord(row){
- return searchable.map(k=>fold(row[k])).join(' ');
+export function indexRecord(row, cache){
+ return searchable.map(k=>{
+   const raw=row[k]??'';
+   if(!cache||!raw)return fold(raw);
+   if(!cache.has(raw))cache.set(raw,fold(raw));
+   return cache.get(raw);
+ }).join(' ');
 }
 export function terms(query){return fold(query).split(' ').filter(Boolean);}
 export function evidence(row,query){
