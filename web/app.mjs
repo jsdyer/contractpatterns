@@ -1,7 +1,8 @@
 import {showGroups,initRevisions,jumpToPath} from './editions.mjs?v=explorer3';
 import config from './config.mjs?v=explorer3';
-import {filterRows,csv,textValue,format,summaryForCapture} from './shared.mjs';
-import {amendmentChanges,analyse,indexRecord,terms,evidence,narrativeFields,byMonth,ordered,busiestPerPair} from './model.mjs?v=explorer3';
+import {filterRows,csv,textValue,format,summaryForCapture} from './shared.mjs?v=compact1';
+import {loadJSON,loadTable} from './compact.mjs';
+import {amendmentChanges,analyse,indexRecord,terms,evidence,narrativeFields,byMonth,ordered,busiestPerPair,pageSize,starterCounts} from './model.mjs?v=compact1';
 
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{
@@ -19,8 +20,11 @@ const cad=new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
 const money=v=>Number.isFinite(v)?cad.format(v):'Not reported';
 const count=n=>n.toLocaleString('en-CA');
 const shortDate=v=>new Date(v.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
-let current,data,history=[],visible=[],page=0,loadVersion=0,sortKey='',descending=false,month='',busy=true;
-const size=25,state={q:'',facets:{},min:'',max:'',days:'30'};
+let opening,data,latest,revisions,history=[],visible=[],page=0,loadVersion=0,sortKey='',descending=false,month='',busy=true;
+const previewing=()=>opening && data===opening;
+const rowCount=()=>previewing()?opening.count:data.records.length;
+const matchCount=()=>previewing()?opening.count:visible.length;
+const size=pageSize,state={q:'',facets:{},min:'',max:'',days:'30'};
 const views=[...$('views').querySelectorAll('a')];
 let active='records',allWindows=false;
 for(const key of ['eyebrow','intro','cadence'])$(key).textContent=config[key];
@@ -38,6 +42,8 @@ function view(id,scroll=false){
   $('search-tools').hidden=!scoped;
   $('metrics').hidden=!scoped;
   $('control-days').parentElement.hidden=id!=='analysis';
+  if(id==='revisions')revisions??=initRevisions(loadJSON);
+  if(!busy && ['analysis','increases','contract-path'].includes(id))needRecords();
   if(output&&!busy){
     if(id==='analysis')patternPanel(output,filtered);
     if(id==='increases')growth();
@@ -63,7 +69,7 @@ function makeControls(){
   for(const f of config.facets){
     const label=el('label',f.label),select=el('select');
     select.id='filter-'+f.key;
-    const values=[...new Set(data.records.map(r=>r[f.key]))].filter(Boolean).sort((a,b)=>String(a).localeCompare(String(b)));
+    const values=(previewing()?opening.facets[f.key]:[...new Set(data.records.map(r=>r[f.key]))]).filter(Boolean).sort((a,b)=>String(a).localeCompare(String(b)));
     setOptions(select,values,'All '+({department:'departments',kind:'types',year:'years'})[f.key]);
     select.value=state.facets[f.key]||'';
     select.onchange=()=>{
@@ -95,7 +101,9 @@ function search(q){
 }
 $('reset-search').onclick=()=>{
   if(location.hash.startsWith('#q='))window.history.replaceState(null,'','#records');
-  reset();render();
+  reset();
+  if(!previewing()||latest)render();
+  else if(active==='records')showOpening();
 };
 $('search').onsubmit=e=>{e.preventDefault();go('records',true);};
 $('query').oninput=()=>{
@@ -120,7 +128,7 @@ function selectMonth(key){
 $('clear-month').onclick=()=>selectMonth(month);
 const monthName=key=>new Date(key+'-01T12:00:00Z').toLocaleDateString('en-CA',{month:'short',year:'numeric',timeZone:'UTC'});
 function drawMonths(base){
-  const months=byMonth(base,data.window_start,data.window_end);
+  const months=previewing()?opening.months:byMonth(base,data.window_start,data.window_end);
   const max=Math.max(2,...months.map(m=>m.count));
   const caption=month?monthName(month)+' selected · Choose again to clear':
     shortDate(data.window_start)+' – '+shortDate(data.window_end)+' · Select a month to filter';
@@ -155,6 +163,13 @@ function drawMonths(base){
 const dialog=$('record-dialog');
 $('close-detail').onclick=()=>dialog.close();
 function detail(row){
+  if(needRecords(()=>{
+    const i=visible.findIndex(r=>r.id===row.id);
+    if(i>=0){
+      $('rows').querySelectorAll('button')[i]?.focus({preventScroll:true});
+      detail(visible[i]);
+    }
+  }))return;
   const block=$('detail');block.hidden=false;
   block.replaceChildren(el('h2',row.vendor||'Unnamed supplier'),el('p',row.department+' · '+row.date));
   const actions=el('div',undefined,'detail-actions');
@@ -266,10 +281,10 @@ $('growth').onchange=growth;
 function metrics(output){
   const compact=new Intl.NumberFormat('en-CA',{notation:'compact',maximumFractionDigits:2});
   const values=[
-    ['Disclosures',count(filtered.length),'of '+count(data.records.length)+' in capture'],
+    ['Disclosures',count(matchCount()),'of '+count(rowCount())+' in capture'],
     ['Award value · CAD','$'+compact.format(output.value),count(output.awards)+' award rows'],
     ['Amendments',count(output.amendments),'Separate filings'],
-    ['Repeat windows',count(output.groups.length),state.days+' days · same buyer and supplier']
+    ['Repeat windows',count(output.windows??output.groups.length),state.days+' days · same buyer and supplier']
   ];
   $('metrics').replaceChildren(...values.map(([label,value,note],index)=>{
     const cell=el('article',undefined,'metric'),title=el('strong',value);
@@ -284,11 +299,12 @@ function table(){
     th.scope='col';
     th.setAttribute('aria-sort',c.key===sortKey?(descending?'descending':'ascending'):'none');
     b.type='button';b.title='Sort by '+c.label;
-    b.onclick=()=>{
+    function sort(){
       descending=sortKey===c.key?!descending:['amount','date'].includes(c.key);
       sortKey=c.key;visible=ordered(filtered,sortKey,descending);page=0;table();
       $('head').querySelector('[aria-sort]:not([aria-sort="none"]) button').focus({preventScroll:true});
-    };
+    }
+    b.onclick=()=>{if(!needRecords(sort))sort();};
     th.append(b);tr.append(th);
   }
   $('head').replaceChildren(tr);
@@ -310,13 +326,13 @@ function table(){
   }
   $('rows').replaceChildren(fragment);
   $('empty').hidden=!!visible.length;
-  $('previous').disabled=!page;$('next').disabled=(page+1)*size>=visible.length;
-  $('page').textContent=visible.length?'Page '+count(page+1)+' of '+count(Math.ceil(visible.length/size)):'No pages';
+  $('previous').disabled=!page;$('next').disabled=(page+1)*size>=matchCount();
+  $('page').textContent=visible.length?'Page '+count(page+1)+' of '+count(Math.ceil(matchCount()/size)):'No pages';
   $('export').disabled=!visible.length;
 }
 let filtered=[],output;
 function render(){
-  if(busy||!data)return;
+  if(busy||!data||needRecords())return;
   const words=terms(state.q);
   const matches=words.length?data.records.filter(r=>words.every(w=>r._search.includes(w))):data.records;
   const base=filterRows(matches,{...state,q:''});
@@ -342,16 +358,18 @@ function render(){
 }
 function describeFilters(){
   $('filter-note').textContent=state.min!==''&&state.max!==''&&+state.min>+state.max?'Minimum exceeds maximum.':
+    previewing()?'Explore further to load all disclosures once ('+
+      (typeof DecompressionStream==='undefined'?'full JSON':(opening.size/1e6).toFixed(1)+' MB compressed')+').':
     active==='records'?'Select a supplier to inspect a record.':'CSV includes every matching disclosure.';
 }
 function turnPage(direction){
+  if(needRecords(()=>turnPage(direction)))return;
   page+=direction;table();
   $('results').focus({preventScroll:true});
   $('results').scrollIntoView({block:'start'});
 }
 $('previous').onclick=()=>turnPage(-1);
 $('next').onclick=()=>turnPage(1);
-async function loadJSON(path){const response=await fetch(path);if(!response.ok)throw new Error('Saved data unavailable');if(path.endsWith('.gz')){const stream=response.body.pipeThrough(new DecompressionStream('gzip'));return JSON.parse(await new Response(stream).text());}return response.json();}
 async function expand(raw){
  const result={...raw,records:[...raw.records]};
  if(raw.source_shards){const shard=raw.source_shards.find(s=>s.province===state.province&&s.version===state.version);if(!shard)throw new Error('Province/version shard unavailable');result.records=await loadJSON('./'+shard.file);result.loaded_shard=shard;}
@@ -376,14 +394,14 @@ async function expand(raw){
  return result;
 }
 function metadata(){
- showGroups(data);
- $('snapshot').options[0].textContent='Latest · '+shortDate(current.captured_at);
+ if(!previewing())showGroups(data);
+ $('snapshot').options[0].textContent='Latest · '+shortDate(opening.captured_at);
  document.querySelector('.receipt').hidden=$('snapshot').value!=='current';
  examples();
  $('status').textContent=`Sources checked ${data.checked_at?.replace('T',' ').slice(0,16)||data.captured_at?.slice(0,10)} UTC · snapshot ${data.captured_at?.slice(0,10)}`;$('coverage').textContent=data.coverage;$('notices').replaceChildren(...(data.warnings||[]).map(w=>el('p',w)));$('sources').replaceChildren(...data.sources.map(s=>{const li=el('li');li.append(link(s.label||new URL(s.url).hostname,s.url));if(s.updated)li.append(el('small',' · source dated '+s.updated));return li;}));
  const box=$('changes');
  box.replaceChildren();
- const c=summaryForCapture(history,data);
+ const c=summaryForCapture(history,data,rowCount());
  if(!c){
   box.append(el('p','No verified comparison for this capture. Reload to check the archive index.'));
   return;
@@ -401,22 +419,64 @@ function metadata(){
   }
  }
 }
-$('export').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([csv(visible,[...config.columns,...[...narrativeFields,'reference','source_url'].map(key=>({key,label:key.replaceAll('_',' ')}))])],{type:'text/csv;charset=utf-8'}));const a=link('CSV',u);a.href=u;a.download=config.id+'-filtered.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
+function exportRows(){const u=URL.createObjectURL(new Blob([csv(visible,[...config.columns,...[...narrativeFields,'reference','source_url'].map(key=>({key,label:key.replaceAll('_',' ')}))])],{type:'text/csv;charset=utf-8'}));const a=link('CSV',u);a.href=u;a.download=config.id+'-filtered.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+$('export').onclick=()=>{if(!needRecords(exportRows))exportRows();};
 function examples(){
  $('examples').replaceChildren();
- const n=data.records.length;
- const full=data.backfill || data.records.some(r=>'comments_en' in r);
+ const n=rowCount();
+ const full=previewing()?opening.bilingual:data.backfill || data.records.some(r=>'comments_en' in r);
  $('scope').textContent='Search '+format(n,0)+' disclosures by contract date, '+data.window_start+' to '+data.window_end+'. Search covers suppliers, departments, references, dates, record types, reporting quarters and '+(full?'English and French descriptions and comments.':'English descriptions. This older capture has no comments.');
  if(data.backfill)$('scope').textContent+=' Comments and French descriptions were matched by department, reference and date on '+data.backfill.slice(0,10)+'.';
- const picks=['Adobe','Microsoft','Creative Cloud','cyber security','software','construction','translation'];
- let shown=0;
- for(const q of picks){
-  const words=terms(q), count=data.records.reduce((n,r)=>n+Number(words.every(w=>r._search.includes(w))),0);
-  if(count&&shown<4){example(q+' · '+format(count,0),{q});shown++;}
- }
- if(!shown && n) example(data.records[0].vendor,{q:data.records[0].vendor});
+ const picks=previewing()?opening.examples:starterCounts(data.records.map(r=>r._search));
+ for(const {q,count} of picks)example(q+' · '+format(count,0),{q});
+ if(!picks.length && n)example(data.records[0].vendor,{q:data.records[0].vendor});
 }
+// The overview carries page one and exact whole-capture totals. No
+// operation ever searches, sorts or exports just those 25 visible rows.
+function fullCapture(){
+  latest??=loadTable('./data/current','records',opening)
+    .then(packet=>expand({...packet,checked_at:opening.checked_at}))
+    .catch(error=>{latest=null;throw error;});
+  return latest;
+}
+
+let intent=0;
+function needRecords(after){
+  if(busy)return true;
+  if(!previewing())return false;
+  const request=loadVersion, action=++intent, requestedView=active;
+  const activeRequest=()=>request===loadVersion && action===intent;
+  const status=$('load-state');
+  status.hidden=false;
+  status.textContent='Opening all '+count(opening.count)+' disclosures for local analysis…';
+  $('results').textContent='Loading the full capture…';
+  $('explorer').setAttribute('aria-busy','true');
+  $('records').inert=true;
+  fullCapture().then(expanded=>{
+    // Typing during the transfer updates state. A later capture selection
+    // or action supersedes an earlier one, even if that request arrives last.
+    if(!activeRequest())return;
+    data=expanded;
+    loading('');
+    showGroups(data);
+    render();
+    if(active===requestedView)after?.();
+  },()=>{
+    if(!activeRequest())return;
+    status.textContent='The full capture could not load. Refresh if a new edition was published. ';
+    const retry=el('button','Retry');
+    retry.onclick=()=>needRecords(after);
+    status.append(retry);
+    $('explorer').removeAttribute('aria-busy');
+    $('records').inert=false;
+    $('results').textContent='Showing the original first page. Filters have not been applied.';
+  });
+  return true;
+}
+
 function loading(message){
+  $('explorer').removeAttribute('aria-busy');
+  $('records').inert=false;
   busy=!!message;
   $('load-state').hidden=!message;
   $('load-state').textContent=message;
@@ -451,8 +511,8 @@ async function reloadSelection(){
   const request=++loadVersion;
   loading('Loading saved disclosures…');
   try{
-    const raw=$('snapshot').value==='current'?current:await loadJSON('./'+$('snapshot').value);
-    const expanded=await expand(raw);
+    const expanded=$('snapshot').value==='current'?await fullCapture():
+      await expand(await loadJSON('./'+$('snapshot').value));
     if(request!==loadVersion)return;
     data=expanded;
     state.facets={};month='';page=0;
@@ -469,22 +529,35 @@ $('snapshot').onchange=()=>{
   if(location.hash.startsWith('#q='))go('records');
   reloadSelection();
 };
+function showOpening(){
+  data=opening;
+  visible=opening.records;
+  makeControls();metadata();loading('');
+  drawMonths();metrics(opening.totals);
+  $('results').textContent=count(opening.count)+' matching disclosures';
+  table();describeFilters();
+}
+
 loading('Loading federal disclosures…');
 view('records');
-initRevisions(loadJSON);
 try{
-  [current,history]=await Promise.all([loadJSON('./data/current.json'),loadJSON('./data/history.json?v=diary2')]);
+  opening=await loadJSON('./data/overview.json');
+  history=opening.history;
+  $('capture-gzip').href='./'+history.at(-1).file;
+  $('capture-gzip').hidden=false;
+  if(!history.length||!summaryForCapture(history,opening,opening.count)||
+    opening.records.length!==Math.min(opening.count,size))throw Error('Incomplete opening data');
   $('archive-count').textContent=history.length+' saved captures';
   $('archive-date').textContent='Archive began '+shortDate(history[0].captured_at);
   for(const h of [...history].reverse()){
-    if(h.captured_at!==current.captured_at)$('snapshot').append(new Option(h.captured_at.replace('T',' ').slice(0,16)+' UTC · '+count(h.count)+' rows',h.file));
+    if(h.captured_at!==opening.captured_at)$('snapshot').append(new Option(h.captured_at.replace('T',' ').slice(0,16)+' UTC · '+count(h.count)+' rows',h.file));
     if(!h.records_sha256)continue;
     const li=el('li');
     li.append(el('strong',shortDate(h.captured_at)),el('span',h.initial?'First saved baseline':count(h.added)+' added · '+count(h.changed)+' changed · '+count(h.removed)+' absent'),el('small',count(h.count)+' records'),link('Download capture','./'+h.file));
     $('history').append(li);
   }
-  await reloadSelection();
-  if(!location.hash.startsWith('#q='))follow();
+  showOpening();
+  follow();
 }catch(error){
   loading('Unable to load disclosures. Refresh or check the source archive.');console.error(error);
 }

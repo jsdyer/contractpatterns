@@ -1,4 +1,5 @@
-import json,shutil
+import json,shutil,subprocess
+from pathlib import Path
 from common import validate
 from example import example_card
 from xml.sax.saxutils import escape
@@ -20,6 +21,10 @@ def assemble(root,stage):
     from recipients import canada
     (stage/'data/recipients.json').write_text(json.dumps(canada(current),ensure_ascii=False,separators=(',',':'))+'\n')
     (stage/'data/revisions.json').write_text(json.dumps(differences,ensure_ascii=False)+'\n')
+    try:
+        subprocess.run(['node', Path(__file__).with_name('compact.mjs'), stage/'data'], check=True)
+    except subprocess.CalledProcessError as exc:
+        raise ValueError('Browser data checks failed') from exc
     # Reuse the source check time; rebuilding must never make a capture newer.
     (stage/'data/status.json').write_text(json.dumps({'checked_at': current.get('checked_at'), 'captured_at': current['captured_at']})+'\n')
     shutil.copytree(root/'archive',stage/'archive')

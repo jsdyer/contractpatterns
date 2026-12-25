@@ -1,4 +1,5 @@
 import {index,group,matches,csv,source,period,pair,agencyLinks} from './model.mjs'
+import {loadJSON,loadTable} from '../compact.mjs'
 const $=id=>document.getElementById(id)
 const fields=['q','buyer','period','rank']
 const node=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e}
@@ -30,9 +31,8 @@ async function load(state){
   try{
     const file=us?'subcontracts':'recipients'
     if(!cache.has(file)){
-      const r=await fetch('../data/'+file+'.json')
-      if(!r.ok) throw Error()
-      const data=await r.json()
+      const data=us?await loadJSON('../data/subcontracts.json'):
+        await loadTable('../data/recipients','rows')
       data.rows=index(data.rows)
       cache.set(file,data)
     }

@@ -1,4 +1,4 @@
-import {counts,sum} from './shared.mjs';
+import {counts,sum} from './shared.mjs?v=compact1';
 export const present=rows=>rows;
 export function normalizeVendor(name){return String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
 export function clusters(rows,days){
@@ -98,4 +98,17 @@ export function amendmentChanges(records,minPercent=0) {
     if(change>0 && percent>=minPercent)rows.push({r,change,percent});
   }
   return rows.sort((a,b)=>b.change-a.change);
+}
+
+export const pageSize=25;
+export function starterCounts(index){
+  const picks=['Adobe','Microsoft','Creative Cloud','cyber security','software','construction','translation'];
+  const result=[];
+  for(const q of picks){
+    const words=terms(q);
+    const count=index.reduce((n,s)=>n+Number(words.every(w=>s.includes(w))),0);
+    if(count)result.push({q,count});
+    if(result.length===4)break;
+  }
+  return result;
 }

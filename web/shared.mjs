@@ -7,10 +7,10 @@ export function quantile(values,p){const a=values.filter(Number.isFinite).sort((
 export function csv(rows,columns){const safe=v=>{let s=textValue(v);if(typeof v==='string'&&/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};return [columns.map(c=>safe(c.label)).join(','),...rows.map(r=>columns.map(c=>r[c.key]==null?'':safe(r[c.key])).join(','))].join('\r\n');}
 // The build compares both captures. Historical gzip files preserve their original
 // embedded totals, including comparisons made before the source schema expanded.
-export function summaryForCapture(history, capture) {
+export function summaryForCapture(history, capture, count=capture.records.length) {
   const matches = history.filter(item => item.captured_at === capture.captured_at);
   const row = matches[0];
   return matches.length === 1 && row.records_sha256 && row.records_sha256 === capture.records_sha256
-    && row.count === capture.records.length && Array.isArray(row.examples) ? row : null;
+    && row.count === count && Array.isArray(row.examples) ? row : null;
 }
 export const format=(v,digits=1)=>v===null||v===undefined?'—':typeof v==='number'?new Intl.NumberFormat('en-CA',{maximumFractionDigits:digits}).format(v):textValue(v);
